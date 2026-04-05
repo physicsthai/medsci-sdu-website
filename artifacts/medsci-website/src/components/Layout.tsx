@@ -54,9 +54,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <div className="bg-navy-dark text-white/80 text-xs py-1.5 hidden md:block">
         <div className="container mx-auto px-4 flex justify-between items-center">
           <div className="flex items-center gap-4">
-            <a href="tel:+6622446000" className="flex items-center gap-1.5 hover:text-white transition-colors">
+            <a href="tel:+6624239427" className="flex items-center gap-1.5 hover:text-white transition-colors">
               <Phone className="w-3 h-3" />
-              <span>02-244-6000</span>
+              <span>0-2423-9427</span>
             </a>
             <a href="mailto:medsci@dusit.ac.th" className="flex items-center gap-1.5 hover:text-white transition-colors">
               <Mail className="w-3 h-3" />
@@ -65,7 +65,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="flex items-center gap-1.5">
             <MapPin className="w-3 h-3" />
-            <span>มหาวิทยาลัยสวนดุสิต กรุงเทพมหานคร</span>
+            <span>คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยสวนดุสิต</span>
           </div>
         </div>
       </div>
@@ -271,12 +271,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-3 text-sm text-white/65">
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 mt-0.5 text-secondary flex-shrink-0" />
-                  <span>295 ถนนนครราชสีมา เขตดุสิต กรุงเทพมหานคร 10300</span>
+                  <span>228-228/1-3 ถนนสิรินธร แขวงบางบำหรุ เขตบางพลัด กรุงเทพมหานคร 10700</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-secondary flex-shrink-0" />
-                  <a href="tel:+6622446000" className="hover:text-secondary transition-colors">
-                    02-244-6000
+                  <a href="tel:+6624239427" className="hover:text-secondary transition-colors">
+                    0-2423-9427
                   </a>
                 </li>
                 <li className="flex items-center gap-2">

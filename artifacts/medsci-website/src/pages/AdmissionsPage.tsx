@@ -174,7 +174,7 @@ export default function AdmissionsPage() {
               <div className="space-y-2 text-sm">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <Phone className="w-4 h-4 text-primary" />
-                  <span>02-244-6000</span>
+                  <span>0-2423-9427</span>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
                   งานรับสมัครนักศึกษา มหาวิทยาลัยสวนดุสิต

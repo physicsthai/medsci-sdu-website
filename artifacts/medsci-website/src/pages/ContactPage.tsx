@@ -34,9 +34,9 @@ export default function ContactPage() {
                     <div className="font-medium text-sm text-foreground mb-1">ที่อยู่</div>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       สาขาวิชาวิทยาศาสตร์การแพทย์<br />
-                      มหาวิทยาลัยสวนดุสิต<br />
-                      295 ถนนนครราชสีมา เขตดุสิต<br />
-                      กรุงเทพมหานคร 10300
+                      คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยสวนดุสิต<br />
+                      228-228/1-3 ถนนสิรินธร แขวงบางบำหรุ<br />
+                      เขตบางพลัด กรุงเทพมหานคร 10700
                     </p>
                   </div>
                 </div>
@@ -45,10 +45,10 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
                   <div>
                     <div className="font-medium text-sm text-foreground mb-1">โทรศัพท์</div>
-                    <a href="tel:+6622446000" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                      02-244-6000
+                    <a href="tel:+6624239427" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                      0-2423-9427
                     </a>
-                    <p className="text-xs text-muted-foreground mt-0.5">ต่อ XXXX (TODO: เพิ่มเบอร์ต่อ)</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">โทรสาร 0-2423-9419</p>
                   </div>
                 </div>
 
@@ -109,7 +109,7 @@ export default function ContactPage() {
                   <MapPin className="w-8 h-8 mx-auto mb-2 text-muted-foreground/50" />
                   <p>TODO: Embed Google Maps</p>
                   <a
-                    href="https://maps.google.com/?q=มหาวิทยาลัยสวนดุสิต"
+                    href="https://maps.google.com/?q=228+ถนนสิรินธร+แขวงบางบำหรุ+เขตบางพลัด+กรุงเทพมหานคร"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-primary hover:underline text-xs mt-1 block"
