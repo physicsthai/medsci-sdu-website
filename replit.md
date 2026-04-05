@@ -2,7 +2,7 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+pnpm workspace monorepo using TypeScript. Contains the Medical Science program website for Dusit University (medsci.dusit.ac.th) and shared backend services.
 
 ## Stack
 
@@ -16,6 +16,33 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### medsci-website (/)
+- **Type**: React + Vite static website
+- **Purpose**: Replacement for medsci.dusit.ac.th WordPress site
+- **Language**: Thai primary, English secondary
+- **Pages**: Home, About, Curriculum, Admissions, News, Faculty, Research, Gallery, Student Services, Documents, Contact
+- **Font**: Sarabun (Google Fonts – Thai + Latin support)
+- **Colors**: Navy primary (#19376D), Gold accent (#D4A017)
+
+### api-server (/api)
+- **Type**: Express 5 API server
+- **Purpose**: Shared backend service
+
+### mockup-sandbox (/__mockup)
+- **Type**: Design sandbox
+- **Purpose**: UI prototyping
+
+## Migration Documents
+
+| File | Purpose |
+|---|---|
+| `migration-plan.md` | Content migration strategy from WordPress |
+| `redirect-map.csv` | Old URL → New URL redirect mapping |
+| `launch-checklist.md` | Domain cutover and DNS guide |
+| `rollback-checklist.md` | Rollback plan if cutover fails |
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
@@ -23,5 +50,19 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
+- `pnpm --filter @workspace/medsci-website run dev` — run website locally
+
+## Content Editing Guide
+
+Non-technical staff can update content by editing the data arrays at the top of each page file:
+
+- **News**: `artifacts/medsci-website/src/pages/NewsPage.tsx` → `newsItems` array
+- **Faculty**: `artifacts/medsci-website/src/pages/FacultyPage.tsx` → `faculty` array
+- **Documents**: `artifacts/medsci-website/src/pages/DocumentsPage.tsx` → `documentCategories` array
+- **Curriculum**: `artifacts/medsci-website/src/pages/CurriculumPage.tsx` → `years` array
+
+## Target Domain
+
+`medsci.dusit.ac.th` — see `launch-checklist.md` for domain cutover steps.
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
