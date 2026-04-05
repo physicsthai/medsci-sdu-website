@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
-import { Phone, Mail, MapPin, Clock, ExternalLink } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, ExternalLink, Facebook } from "lucide-react";
+import FacebookFeed from "@/components/FacebookFeed";
 import { useState } from "react";
 
 export default function ContactPage() {
@@ -78,7 +79,16 @@ export default function ContactPage() {
             {/* Social / Links */}
             <div className="bg-white border border-border rounded-xl p-6">
               <h3 className="font-bold text-primary mb-4">ช่องทางอื่น ๆ</h3>
-              <div className="space-y-2">
+              <div className="space-y-3">
+                <a
+                  href="https://www.facebook.com/MedSciSDU/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  <Facebook className="w-4 h-4" />
+                  Facebook: MedSciSDU
+                </a>
                 <a
                   href="https://www.dusit.ac.th"
                   target="_blank"
@@ -88,9 +98,6 @@ export default function ContactPage() {
                   <ExternalLink className="w-4 h-4" />
                   เว็บไซต์มหาวิทยาลัยสวนดุสิต
                 </a>
-                <p className="text-xs text-muted-foreground italic">
-                  TODO: เพิ่มลิงก์ Facebook, Line Official Account
-                </p>
               </div>
             </div>
 
@@ -114,8 +121,8 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-2">
+          {/* Contact Form + Facebook Feed */}
+          <div className="lg:col-span-2 space-y-8">
             <div className="bg-white border border-border rounded-xl p-8">
               <h2 className="font-bold text-primary text-xl mb-6">ส่งข้อความถึงเรา</h2>
 
@@ -217,6 +224,12 @@ export default function ContactPage() {
                   </p>
                 </form>
               )}
+            </div>
+
+            <div className="bg-white border border-border rounded-xl p-8">
+              <h2 className="font-bold text-primary text-xl mb-4">ข่าวสารจาก Facebook</h2>
+              <p className="text-sm text-muted-foreground mb-4">ติดตามข่าวสารล่าสุดจากเพจ MedSci SDU</p>
+              <FacebookFeed width={480} height={500} />
             </div>
           </div>
         </div>

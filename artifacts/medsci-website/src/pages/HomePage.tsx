@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { ArrowRight, BookOpen, Users, Microscope, Award, GraduationCap, Calendar, FileText, ChevronRight, Brain, Briefcase } from "lucide-react";
+import { ArrowRight, BookOpen, Users, Microscope, Award, GraduationCap, Calendar, FileText, ChevronRight, Brain, Briefcase, Facebook, Shield } from "lucide-react";
+import FacebookFeed from "@/components/FacebookFeed";
 
 const newsItems = [
   {
@@ -223,7 +224,58 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20 bg-white" aria-label="Call to action">
+      <section className="py-14 md:py-20 bg-white" aria-labelledby="social-heading">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <Facebook className="w-5 h-5 text-blue-600" />
+                </div>
+                <div>
+                  <h2 id="social-heading" className="text-xl font-bold text-primary">ติดตามข่าวสาร</h2>
+                  <p className="text-xs text-muted-foreground">Facebook: MedSci SDU</p>
+                </div>
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                ติดตามข่าวสาร กิจกรรม และประกาศล่าสุดจากสาขาวิชาวิทยาศาสตร์การแพทย์
+                มหาวิทยาลัยสวนดุสิต ผ่านเพจ Facebook ของเรา
+              </p>
+              <a
+                href="https://www.facebook.com/MedSciSDU/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors"
+              >
+                <Facebook className="w-4 h-4" />
+                ไปที่เพจ Facebook
+              </a>
+
+              <div className="mt-8 bg-primary/5 border border-primary/10 rounded-xl p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <Shield className="w-5 h-5 text-primary" />
+                  <h3 className="font-bold text-primary text-sm">ประกันคุณภาพ AUN-QA</h3>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                  หลักสูตรดำเนินการตามเกณฑ์ AUN-QA Version 4.0 ครบทั้ง 8 เกณฑ์
+                  เพื่อรับรองมาตรฐานคุณภาพระดับอาเซียน
+                </p>
+                <Link
+                  href="/quality-assurance"
+                  className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:gap-2 transition-all"
+                >
+                  ดูรายละเอียด <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+            <div className="flex justify-center">
+              <FacebookFeed width={400} height={500} smallHeader />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 md:py-20 bg-muted/30" aria-label="Call to action">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
             พร้อมที่จะเริ่มต้นอนาคตของคุณ?

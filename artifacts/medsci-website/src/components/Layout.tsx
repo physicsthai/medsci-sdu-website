@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Phone, Mail, MapPin } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, Mail, MapPin, Facebook } from "lucide-react";
 
 const navItems = [
   { label: "หน้าหลัก", labelEn: "Home", href: "/" },
@@ -11,6 +11,7 @@ const navItems = [
     children: [
       { label: "เกี่ยวกับหลักสูตร", href: "/about" },
       { label: "บุคลากร", href: "/faculty" },
+      { label: "ประกันคุณภาพ (AUN-QA)", href: "/quality-assurance" },
     ],
   },
   { label: "หลักสูตร", labelEn: "Curriculum", href: "/curriculum" },
@@ -223,6 +224,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   { label: "การรับสมัคร", href: "/admissions" },
                   { label: "บุคลากร", href: "/faculty" },
                   { label: "งานวิจัย", href: "/research" },
+                  { label: "ประกันคุณภาพ", href: "/quality-assurance" },
                 ].map((link) => (
                   <li key={link.href}>
                     <Link
@@ -284,6 +286,25 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </a>
                 </li>
               </ul>
+              <div className="flex items-center gap-3 mt-4">
+                <a
+                  href="https://www.facebook.com/MedSciSDU/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center hover:bg-secondary hover:text-primary transition-colors"
+                  aria-label="Facebook"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.dusit.ac.th"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-white/50 hover:text-secondary transition-colors"
+                >
+                  dusit.ac.th
+                </a>
+              </div>
             </div>
           </div>
 

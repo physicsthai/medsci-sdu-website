@@ -22,7 +22,7 @@ pnpm workspace monorepo using TypeScript. Contains the Medical Science program w
 - **Type**: React + Vite static website
 - **Purpose**: Replacement for medsci.dusit.ac.th WordPress site
 - **Language**: Thai primary, English secondary
-- **Pages**: Home, About, Curriculum, Admissions, News, Faculty, Research, Gallery, Student Services, Documents, Contact
+- **Pages**: Home, About, Curriculum, Admissions, News, Faculty, Research, Gallery, Student Services, Documents, Contact, Quality Assurance (AUN-QA)
 - **Font**: Sarabun (Google Fonts – Thai + Latin support)
 - **Colors**: Navy primary (#19376D), Gold accent (#D4A017)
 
@@ -61,6 +61,29 @@ All academic data is extracted from the official OBE2 document (มคอ.2 พ.
 - **Faculty**: 6 program committee + 7 instructors (all real names/degrees from OBE2)
 - **Career paths**: 6 official career paths from OBE2
 - **PLOs**: 9 Program-Level Learning Outcomes
+
+## AUN-QA Quality Assurance
+
+Dedicated page at `/quality-assurance` covering all 8 AUN-QA Version 4.0 criteria:
+1. Expected Learning Outcomes (PLOs, CLOs, Curriculum Mapping)
+2. Programme Structure and Content
+3. Teaching and Learning Approach
+4. Student Assessment
+5. Academic Staff
+6. Student Support Services
+7. Facilities & Infrastructure
+8. Output and Outcomes
+
+Includes: interactive accordion for each criterion with sub-criteria and evidence, PLO-CLO Curriculum Mapping table, PDCA cycle visualization, and references.
+
+## Facebook Integration
+
+Facebook Page Plugin embed for https://www.facebook.com/MedSciSDU/ using `FacebookFeed` component (`src/components/FacebookFeed.tsx`). Displays on:
+- Home page (social section with AUN-QA promo card)
+- Contact page (below contact form)
+- Footer (Facebook icon link)
+
+Social media links added to footer and contact page.
 
 ## Content Editing Guide
 

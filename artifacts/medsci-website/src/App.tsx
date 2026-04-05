@@ -14,6 +14,7 @@ import GalleryPage from "@/pages/GalleryPage";
 import ContactPage from "@/pages/ContactPage";
 import DocumentsPage from "@/pages/DocumentsPage";
 import StudentServicesPage from "@/pages/StudentServicesPage";
+import QualityAssurancePage from "@/pages/QualityAssurancePage";
 import NotFoundPage from "@/pages/NotFoundPage";
 
 const queryClient = new QueryClient();
@@ -33,6 +34,7 @@ function Router() {
         <Route path="/contact" component={ContactPage} />
         <Route path="/documents" component={DocumentsPage} />
         <Route path="/student-services" component={StudentServicesPage} />
+        <Route path="/quality-assurance" component={QualityAssurancePage} />
         <Route component={NotFoundPage} />
       </Switch>
     </Layout>
