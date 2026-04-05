@@ -24,7 +24,11 @@ pnpm workspace monorepo using TypeScript. Contains the Medical Science program w
 - **Language**: Thai primary, English secondary
 - **Pages**: Home, About, Curriculum, Admissions, News, Faculty, Research, Gallery, Student Services, Documents, Contact, Quality Assurance (AUN-QA)
 - **Font**: Sarabun (Google Fonts – Thai + Latin support)
-- **Colors**: Navy primary (#19376D), Gold accent (#D4A017)
+- **Colors**: Navy primary (#1e3a5f), Gold accent (#c9a84c)
+- **Design system**: Glass morphism navbar, gradient hero/footer, scroll-reveal animations, gold accent line decorations
+- **Animations**: Fade-in/up, stagger reveal (IntersectionObserver), float, prefers-reduced-motion respected
+- **Custom hooks**: `useScrollReveal`, `useStaggerReveal` in `src/hooks/useScrollReveal.ts`
+- **CSS utilities**: `.glass`, `.gradient-navy`, `.gradient-hero`, `.gradient-gold`, `.btn-primary-gradient`, `.card-hover`, `.line-decoration`, `.geometric-pattern`, `.reveal`
 
 ### api-server (/api)
 - **Type**: Express 5 API server
