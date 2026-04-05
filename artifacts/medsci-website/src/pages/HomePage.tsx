@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, BookOpen, Users, Microscope, Award, GraduationCap, Calendar, FileText, ChevronRight } from "lucide-react";
+import { ArrowRight, BookOpen, Users, Microscope, Award, GraduationCap, Calendar, FileText, ChevronRight, Brain, Briefcase } from "lucide-react";
 
 const newsItems = [
   {
@@ -30,28 +30,28 @@ const newsItems = [
 
 const highlights = [
   {
-    icon: GraduationCap,
-    title: "หลักสูตรที่ได้มาตรฐาน",
-    titleEn: "Accredited Program",
-    desc: "หลักสูตรได้รับการรับรองจากสภาวิชาชีพและหน่วยงานที่เกี่ยวข้อง",
+    icon: Brain,
+    title: "AI + วิทยาศาสตร์การแพทย์",
+    titleEn: "AI & Medical Sciences",
+    desc: "บูรณาการปัญญาประดิษฐ์ เทคโนโลยีดิจิทัล และวิทยาการข้อมูลเข้ากับวิทยาศาสตร์การแพทย์",
   },
   {
     icon: Microscope,
-    title: "ห้องปฏิบัติการทันสมัย",
-    titleEn: "Modern Laboratories",
-    desc: "ห้องปฏิบัติการที่ทันสมัยและครบครันสำหรับการเรียนรู้และการวิจัย",
+    title: "ปฏิบัติการจริง",
+    titleEn: "Hands-on Practice",
+    desc: "ฝึกปฏิบัติการทางห้องปฏิบัติการทันสมัย พร้อมสหกิจศึกษา ≥ 600 ชั่วโมง",
   },
   {
-    icon: Users,
-    title: "คณาจารย์ผู้เชี่ยวชาญ",
-    titleEn: "Expert Faculty",
-    desc: "คณาจารย์ที่มีความเชี่ยวชาญและประสบการณ์ในสาขาวิทยาศาสตร์การแพทย์",
+    icon: Briefcase,
+    title: "ธุรกิจ + กฎหมายสุขภาพ",
+    titleEn: "Health Business & Law",
+    desc: "เรียนรู้การเป็นผู้ประกอบการสุขภาพ การตลาดดิจิทัล และกฎหมายการแพทย์",
   },
   {
     icon: Award,
-    title: "โอกาสทางอาชีพ",
-    titleEn: "Career Opportunities",
-    desc: "บัณฑิตมีโอกาสทำงานในโรงพยาบาล ห้องปฏิบัติการ และหน่วยงานสาธารณสุข",
+    title: "6 อาชีพหลังสำเร็จการศึกษา",
+    titleEn: "6 Career Paths",
+    desc: "นักวิทยาศาสตร์การแพทย์ นักเทคโนโลยีเครื่องมือแพทย์ สารสนเทศสุขภาพ ผู้ช่วยวิจัย และอื่น ๆ",
   },
 ];
 
@@ -65,12 +65,8 @@ const quickLinks = [
 export default function HomePage() {
   return (
     <>
-      {/* Hero Section */}
       <section className="relative min-h-[580px] md:min-h-[650px] flex items-center overflow-hidden" aria-label="Hero">
-        {/* Background gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-[hsl(195,55%,28%)]" />
-
-        {/* Decorative elements */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-secondary/30 translate-x-1/3 -translate-y-1/3" />
           <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-white/20 -translate-x-1/4 translate-y-1/4" />
@@ -89,12 +85,13 @@ export default function HomePage() {
             </h1>
 
             <p className="text-white/70 text-base mb-2">
-              Bachelor of Science in Medical Science
+              Bachelor of Science Program in Medical Sciences
             </p>
 
             <p className="text-white/80 text-lg leading-relaxed mb-8 max-w-xl">
-              มุ่งผลิตบัณฑิตที่มีความรู้ความสามารถทางวิทยาศาสตร์สุขภาพ
-              มีคุณธรรมจริยธรรม พร้อมรับใช้สังคมและประเทศชาติ
+              บัณฑิตมีความสามารถด้านปฏิบัติการ วิเคราะห์ วิจัย
+              และบูรณาการความรู้ด้านวิทยาศาสตร์การแพทย์และปัญญาประดิษฐ์
+              เพื่อประกอบอาชีพได้อย่างมีจริยธรรม
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -116,7 +113,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Quick Links */}
       <section className="bg-white border-b border-border py-6" aria-label="Quick links">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -135,12 +131,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Highlights */}
       <section className="py-14 md:py-20 bg-background" aria-labelledby="highlights-heading">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
             <h2 id="highlights-heading" className="section-heading">จุดเด่นของหลักสูตร</h2>
-            <p className="section-subheading">Program Highlights</p>
+            <p className="section-subheading">Program Highlights · หลักสูตรใหม่ พ.ศ. 2567</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {highlights.map((item) => (
@@ -160,15 +155,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Program Stats */}
       <section className="bg-primary py-12" aria-label="Program statistics">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
               { num: "4", unit: "ปี", label: "ระยะเวลาศึกษา", sub: "Duration" },
-              { num: "130+", unit: "หน่วยกิต", label: "หน่วยกิตรวม", sub: "Total Credits" },
-              { num: "20+", unit: "ปี", label: "ประสบการณ์การสอน", sub: "Experience" },
-              { num: "100%", unit: "", label: "บัณฑิตได้งานทำ", sub: "Employment Rate" },
+              { num: "126", unit: "หน่วยกิต", label: "หน่วยกิตรวม", sub: "Total Credits" },
+              { num: "96", unit: "หน่วยกิต", label: "วิชาเฉพาะ", sub: "Specialized Courses" },
+              { num: "6", unit: "อาชีพ", label: "เส้นทางอาชีพ", sub: "Career Paths" },
             ].map((stat) => (
               <div key={stat.label} className="text-white">
                 <div className="text-4xl font-bold text-secondary mb-1">
@@ -182,7 +176,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* News Section */}
       <section className="py-14 md:py-20 bg-muted/30" aria-labelledby="news-heading">
         <div className="container mx-auto px-4">
           <div className="flex items-end justify-between mb-8">
@@ -230,7 +223,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA Section */}
       <section className="py-14 md:py-20 bg-white" aria-label="Call to action">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
@@ -238,7 +230,7 @@ export default function HomePage() {
           </h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed">
             เข้าร่วมกับเราเพื่อเรียนรู้และพัฒนาทักษะด้านวิทยาศาสตร์การแพทย์
-            สร้างอาชีพที่มีคุณค่าในระบบสาธารณสุขไทย
+            บูรณาการ AI และเทคโนโลยีดิจิทัล เพื่ออาชีพที่มีคุณค่าในระบบสาธารณสุขไทย
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link

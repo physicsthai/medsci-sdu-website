@@ -52,14 +52,26 @@ pnpm workspace monorepo using TypeScript. Contains the Medical Science program w
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 - `pnpm --filter @workspace/medsci-website run dev` — run website locally
 
+## Curriculum Data Source
+
+All academic data is extracted from the official OBE2 document (มคอ.2 พ.ศ. 2567):
+- **Program code**: T20232157105484
+- **Total credits**: 126 (24 GE + 96 Specialized + 6 Free Electives)
+- **Curriculum status**: New curriculum 2567 (approved 27 Oct 2566)
+- **Faculty**: 6 program committee + 7 instructors (all real names/degrees from OBE2)
+- **Career paths**: 6 official career paths from OBE2
+- **PLOs**: 9 Program-Level Learning Outcomes
+
 ## Content Editing Guide
 
 Non-technical staff can update content by editing the data arrays at the top of each page file:
 
 - **News**: `artifacts/medsci-website/src/pages/NewsPage.tsx` → `newsItems` array
-- **Faculty**: `artifacts/medsci-website/src/pages/FacultyPage.tsx` → `faculty` array
+- **Faculty**: `artifacts/medsci-website/src/pages/FacultyPage.tsx` → `programFaculty` and `instructors` arrays
 - **Documents**: `artifacts/medsci-website/src/pages/DocumentsPage.tsx` → `documentCategories` array
-- **Curriculum**: `artifacts/medsci-website/src/pages/CurriculumPage.tsx` → `years` array
+- **Curriculum**: `artifacts/medsci-website/src/pages/CurriculumPage.tsx` → `years` and `electives` arrays
+- **About**: `artifacts/medsci-website/src/pages/AboutPage.tsx` → `objectives`, `plos`, `careers` arrays
+- **Admissions**: `artifacts/medsci-website/src/pages/AdmissionsPage.tsx` → `requirements`, `graduationReqs` arrays
 
 ## Target Domain
 
