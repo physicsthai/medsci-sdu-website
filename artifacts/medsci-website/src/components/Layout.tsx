@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, ChevronDown, Phone, Mail, MapPin, Facebook, ArrowUp, Search, Moon, Sun } from "lucide-react";
-import logoImg from "@assets/SDU-removebg-preview_1775435447762.png";
+import logoImg from "@assets/SDU_full_1775446336246.jpg";
 
 const navItems = [
   { label: "หน้าหลัก", href: "/" },
