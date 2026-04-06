@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, ChevronDown, Phone, Mail, MapPin, Facebook, ArrowUp } from "lucide-react";
+import logoImg from "@assets/SDU-removebg-preview_1775435447762.png";
 
 const navItems = [
   { label: "หน้าหลัก", labelEn: "Home", href: "/" },
@@ -86,11 +87,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 gradient-navy rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:scale-105">
-                <span className="text-gold font-bold text-sm leading-none">
-                  วท
-                </span>
-              </div>
+              <img
+                src={logoImg}
+                alt="Medical Sciences SDU Logo"
+                className="w-10 h-10 object-contain flex-shrink-0 group-hover:scale-105 transition-transform duration-300"
+              />
               <div className="hidden sm:block">
                 <div className="text-sm font-bold text-navy leading-tight tracking-tight">
                   สาขาวิชาวิทยาศาสตร์การแพทย์
@@ -210,9 +211,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
               <div>
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 gradient-gold rounded-xl flex items-center justify-center shadow-md">
-                    <span className="text-navy-dark font-bold text-sm">วท</span>
-                  </div>
+                  <img
+                    src={logoImg}
+                    alt="Medical Sciences SDU Logo"
+                    className="w-10 h-10 object-contain"
+                  />
                   <div>
                     <span className="font-bold text-white block leading-tight">วิทยาศาสตร์การแพทย์</span>
                     <span className="text-white/40 text-xs">Medical Science</span>
