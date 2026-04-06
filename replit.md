@@ -24,11 +24,13 @@ pnpm workspace monorepo using TypeScript. Contains the Medical Science program w
 - **Language**: Thai primary, English secondary
 - **Pages**: Home, About, Curriculum, Admissions, News, Faculty, Research, Gallery, Student Services, Documents, Contact, Quality Assurance (AUN-QA)
 - **Font**: Sarabun (Google Fonts – Thai + Latin support)
-- **Colors**: Navy primary (#1e3a5f), Gold accent (#c9a84c)
-- **Design system**: Glass morphism navbar, gradient hero/footer, scroll-reveal animations, gold accent line decorations
-- **Animations**: Fade-in/up, stagger reveal (IntersectionObserver), float, prefers-reduced-motion respected
-- **Custom hooks**: `useScrollReveal`, `useStaggerReveal` in `src/hooks/useScrollReveal.ts`
-- **CSS utilities**: `.glass`, `.gradient-navy`, `.gradient-hero`, `.gradient-gold`, `.btn-primary-gradient`, `.card-hover`, `.line-decoration`, `.geometric-pattern`, `.reveal`
+- **Theme**: News Portal / Magazine style (Rising News Pro inspired)
+- **Colors**: Navy (#1a2332), Gold (#c9a84c), Red accent (#d63031), Background (#f8f9fa)
+- **Dark mode**: Supported via `.dark` class toggle, persisted in localStorage
+- **Layout**: Top bar (Thai date + quick links + social icons), sticky glass navbar with search + dark mode toggle + CTA, 4-column footer
+- **Home page**: Hero carousel (4 slides), popular tags, main content (2 cols) + sidebar widgets, news grid with category badges
+- **CSS utilities**: `.glass`, `.news-card`, `.category-badge`, `.badge-*`, `.sidebar-widget`, `.section-header`, `.section-title`, `.tag-pill`, `.btn-gold`, `.card-hover`
+- **Breadcrumbs**: All subpages use PageHeader with breadcrumb navigation
 
 ### api-server (/api)
 - **Type**: Express 5 API server
