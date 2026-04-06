@@ -90,7 +90,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <img
                 src={logoImg}
                 alt="Medical Sciences SDU Logo"
-                className="w-10 h-10 object-contain flex-shrink-0 group-hover:scale-105 transition-transform duration-300"
+                className="w-14 h-14 object-contain flex-shrink-0 group-hover:scale-105 transition-transform duration-300"
               />
               <div className="hidden sm:block">
                 <div className="text-sm font-bold text-navy leading-tight tracking-tight">
@@ -214,7 +214,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <img
                     src={logoImg}
                     alt="Medical Sciences SDU Logo"
-                    className="w-10 h-10 object-contain"
+                    className="w-14 h-14 object-contain"
                   />
                   <div>
                     <span className="font-bold text-white block leading-tight">วิทยาศาสตร์การแพทย์</span>
