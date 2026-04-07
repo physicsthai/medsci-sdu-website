@@ -1,0 +1,83 @@
+# รวบรวมลิงก์เว็บไซต์เกี่ยวกับหลักสูตรวิทยาศาสตร์การแพทย์ มหาวิทยาลัยสวนดุสิต
+
+## Where Models Agree
+
+| Finding | GPT-5.4 Thinking | Claude Opus 4.6 Thinking | Gemini 3.1 Pro Thinking | Evidence |
+|---------|-----------|-----------|-----------|----------|
+| เว็บไซต์หลักของหลักสูตรคือ medsci.dusit.ac.th | ✓ | ✓ | ✓ | เป็นเว็บไซต์อย่างเป็นทางการของหลักสูตร [medsci.dusit.ac](https://medsci.dusit.ac.th) |
+| TCAS เป็นช่องทางรับสมัครหลัก tcas.dusit.ac.th | ✓ | ✓ | ✓ | เกณฑ์รับสมัครทุกรอบอยู่ในระบบนี้ [tcas.dusit.ac](https://tcas.dusit.ac.th/program/11650101112101a/) |
+| Facebook @MedSciSDU เป็นช่องทางข่าวสารหลัก | ✓ | ✓ | ✓ | โพสต์ข่าวรับสมัครและกิจกรรมอย่างต่อเนื่อง [facebook](https://www.facebook.com/MedSciSDU/?locale=th_TH) |
+| กรมวิทย์ฯ ร่วมมือผลิตบัณฑิตกับ ม.สวนดุสิต | ✓ | ✓ | ✓ | MOU ลงนาม มี.ค. 2567 ระยะเวลา 5 ปี [hfocus](https://www.hfocus.org/content/2024/03/29909) |
+| หลักสูตร 4 ปี รวม 126 หน่วยกิต | ✓ | ✓ | ✓ | โครงสร้างหลักสูตร วท.บ. (วิทยาศาสตร์การแพทย์) [medsci.dusit.ac](https://medsci.dusit.ac.th/course-structure/) |
+
+## Where Models Disagree
+
+| Topic | GPT-5.4 Thinking | Claude Opus 4.6 Thinking | Gemini 3.1 Pro Thinking | Why They Differ |
+|-------|-----------|-----------|-----------|-----------------|
+| ความครบถ้วนของลิงก์ | รวมลิงก์ครอบคลุมทุกแพลตฟอร์ม | เน้นลิงก์ทางการเป็นหลัก | รวมทั้ง TikTok และ YouTube | ความแตกต่างในนิยามของ "เว็บไซต์ที่เกี่ยวข้อง" |
+| การจัดหมวดหมู่ | แยกตามประเภทเนื้อหา | แยกตามแหล่งที่มา | แยกตามวัตถุประสงค์ | แนวทางการนำเสนอต่างกัน |
+
+## Unique Discoveries
+
+| Model | Unique Finding | Why It Matters |
+|-------|----------------|----------------|
+| Gemini 3.1 Pro Thinking | TCAS Starter (tcas.in.th) แสดงจำนวนรับ 90 ที่นั่ง แบ่ง 3 รอบ รอบละ 30 [tcas.in](https://tcas.in.th/department/%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C.9218/) | ข้อมูลภาพรวมการรับนักศึกษาแบบเปรียบเทียบ |
+| GPT-5.4 Thinking | ข่าวร่วมออกบูธประชุมวิชาการวิทยาศาสตร์การแพทย์ ครั้งที่ 32 [dusit.ac](https://www.dusit.ac.th/home/2024/1271346.html) | แสดงการมีส่วนร่วมในวงวิชาการระดับชาติ |
+
+## Comprehensive Analysis
+
+### 📌 เว็บไซต์ทางการของหลักสูตร
+
+| # | เว็บไซต์ | รายละเอียด |
+|---|----------|-----------|
+| 1 | **[medsci.dusit.ac.th](https://medsci.dusit.ac.th)** | เว็บไซต์หลักของหลักสูตรวิทยาศาสตร์การแพทย์ มีข่าวสาร โครงสร้างหลักสูตร ปรัชญา และผลงานวิชาการ [medsci.dusit.ac](https://medsci.dusit.ac.th) |
+| 2 | **[medsci.dusit.ac.th/course-structure](https://medsci.dusit.ac.th/course-structure/)** | โครงสร้างหลักสูตร วท.บ. วิทยาศาสตร์การแพทย์ 126 หน่วยกิต [medsci.dusit.ac](https://medsci.dusit.ac.th/course-structure/) |
+| 3 | **[medsci.dusit.ac.th/philosophy-and-history](https://medsci.dusit.ac.th/philosophy-and-history/)** | ปรัชญาและประวัติของหลักสูตร [medsci.dusit.ac](https://medsci.dusit.ac.th/philosophy-and-history/) |
+| 4 | **[medsci.dusit.ac.th/academic-work](https://medsci.dusit.ac.th/academic-work/)** | ผลงานวิชาการของคณาจารย์ [medsci.dusit.ac](https://medsci.dusit.ac.th/academic-work/) |
+| 5 | **[medsci.dusit.ac.th/category/news](https://medsci.dusit.ac.th/category/news/)** | คลังข่าวสารและกิจกรรม [medsci.dusit.ac](https://medsci.dusit.ac.th/category/news/) |
+
+### 📌 ระบบรับสมัคร TCAS และมหาวิทยาลัย
+
+| # | เว็บไซต์ | รายละเอียด |
+|---|----------|-----------|
+| 6 | **[tcas.dusit.ac.th](https://tcas.dusit.ac.th)** | ระบบ TCAS มหาวิทยาลัยสวนดุสิต – ข่าวรับสมัครทุกรอบ [tcas.dusit.ac](https://tcas.dusit.ac.th) |
+| 7 | **[tcas.dusit.ac.th/program/11650101112101a](https://tcas.dusit.ac.th/program/11650101112101a/)** | เกณฑ์การรับสมัครวิทยาศาสตร์การแพทย์ ทุกรอบ TCAS'69 [tcas.dusit.ac](https://tcas.dusit.ac.th/program/11650101112101a/) |
+| 8 | **[tcas.dusit.ac.th/faculty/faculty-of-science-and-technology](https://tcas.dusit.ac.th/faculty/faculty-of-science-and-technology/)** | หน้ารวมหลักสูตรคณะวิทยาศาสตร์และเทคโนโลยี [tcas.dusit.ac](https://tcas.dusit.ac.th/faculty/faculty-of-science-and-technology/) |
+| 9 | **[tcas.dusit.ac.th/schedule](https://tcas.dusit.ac.th/schedule/)** | กำหนดการรับสมัคร SDU TCAS'69 [tcas.dusit.ac](https://tcas.dusit.ac.th/schedule/) |
+| 10 | **[course.mytcas.com/.../11_21](https://course.mytcas.com/universities/165/faculties/01/fields/11_21)** | ข้อมูลหลักสูตรใน TCAS ส่วนกลาง [course.mytcas](https://course.mytcas.com/universities/165/faculties/01/fields/11_21) |
+| 11 | **[tcas.in.th/...วิทยาศาสตร์การแพทย์](https://tcas.in.th/department/%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C-%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2-%E0%B8%9B%E0%B8%81%E0%B8%95%E0%B8%B4-165-01)** | TCAS Starter – สรุปจำนวนรับ 90 ที่นั่ง (30/30/30) [tcas.in](https://tcas.in.th/department/%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C.9218/) |
+
+### 📌 เว็บไซต์มหาวิทยาลัยและคณะ
+
+| # | เว็บไซต์ | รายละเอียด |
+|---|----------|-----------|
+| 12 | **[dusit.ac.th/home/faculties-and-departments](https://www.dusit.ac.th/home/faculties-and-departments)** | คณะและหน่วยงาน – ระบุวิทยาศาสตร์การแพทย์ [dusit.ac](https://www.dusit.ac.th/home/faculties-and-departments) |
+| 13 | **[scitech.dusit.ac.th](https://scitech.dusit.ac.th)** | คณะวิทยาศาสตร์และเทคโนโลยี – หน้าหลัก [scitech.dusit.ac](https://scitech.dusit.ac.th) |
+| 14 | **[dusit.ac.th/home/2024/1231962.html](https://www.dusit.ac.th/home/2024/1231962.html)** | ข่าว MOU กับกรมวิทยาศาสตร์การแพทย์ [dusit.ac](https://www.dusit.ac.th/home/2024/1231962.html) |
+| 15 | **[dusit.ac.th/home/2024/1271346.html](https://www.dusit.ac.th/home/2024/1271346.html)** | ข่าวร่วมออกบูธประชุมวิชาการครั้งที่ 32 [dusit.ac](https://www.dusit.ac.th/home/2024/1271346.html) |
+| 16 | **[dusit.ac.th/home/2024/1352101.html](https://www.dusit.ac.th/home/2024/1352101.html)** | กิจกรรมตรวจคัดกรองมะเร็งปากมดลูกร่วมกับกรมวิทย์ฯ [dusit.ac](https://www.dusit.ac.th/home/2024/1352101.html) |
+
+### 📌 ข่าวจากหน่วยงานภายนอก
+
+| # | เว็บไซต์ | รายละเอียด |
+|---|----------|-----------|
+| 17 | **[hfocus.org/content/2024/03/29909](https://www.hfocus.org/content/2024/03/29909)** | Hfocus รายงานข่าว กรมวิทย์ฯ จับมือ ม.สวนดุสิต ร่วมผลิตนักวิทยาศาสตร์การแพทย์ [hfocus](https://www.hfocus.org/content/2024/03/29909) |
+| 18 | **[dmsc.moph.go.th/...](https://www.dmsc.moph.go.th/th/pageredirect/GUAgoJqwqS9cMUug@nKq4otWewEb3QWewEb3Q@qQqcZ3tl@M2y0LJybrSDWewEb3Q@)** | กรมวิทยาศาสตร์การแพทย์ ข่าว MOU [dmsc.moph.go](https://www.dmsc.moph.go.th/th/pageredirect/GUAgoJqwqS9cMUug@nKq4otWewEb3QWewEb3Q@qQqcZ3tl@M2y0LJybrSDWewEb3Q@) |
+
+### 📌 โซเชียลมีเดีย
+
+| # | แพลตฟอร์ม | ลิงก์ |
+|---|-----------|-------|
+| 19 | **Facebook** | [facebook.com/MedSciSDU](https://www.facebook.com/MedSciSDU/) – เพจหลักของหลักสูตร [facebook](https://www.facebook.com/MedSciSDU/?locale=th_TH) |
+| 20 | **Facebook มหาวิทยาลัย** | [facebook.com/dusit.ac.th](https://www.facebook.com/dusit.ac.th) – โพสต์ข่าวกิจกรรมหลักสูตร [facebook](https://www.facebook.com/dusit.ac.th/posts/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%AA%E0%B8%B9%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C-%E0%B8%99%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%8A%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%9B%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88-1-%E0%B8%88%E0%B8%B3%E0%B8%99%E0%B8%A7%E0%B8%99-81-%E0%B8%84%E0%B8%99-%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B9%82/1339993498154733/) |
+| 21 | **TikTok** | [tiktok.com/@medscisdu](https://www.tiktok.com/@medscisdu) – คลิปแนะนำหลักสูตรและ TCAS [tiktok](https://www.tiktok.com/@medscisdu/video/7554172047551728914) |
+| 22 | **YouTube** | [youtube.com/watch?v=ZU7PMVVLkiY](https://www.youtube.com/watch?v=ZU7PMVVLkiY) – พิธีลงนาม MOU กรมวิทย์ฯ [youtube](https://www.youtube.com/watch?v=ZU7PMVVLkiY) |
+| 23 | **YouTube** | [youtube.com/watch?v=92clBydOExI](https://www.youtube.com/watch?v=92clBydOExI) – แนะนำคณะวิทยาศาสตร์และเทคโนโลยี [youtube](https://www.youtube.com/watch?v=92clBydOExI) |
+
+***
+
+ทุกโมเดลเห็นตรงกันว่า **medsci.dusit.ac.th** เป็นเว็บไซต์อย่างเป็นทางการที่สำคัญที่สุดของหลักสูตร โดยรวมข้อมูลโครงสร้างหลักสูตร ปรัชญา ผลงานวิชาการ และข่าวสาร ส่วนระบบ **tcas.dusit.ac.th** เป็นช่องทางหลักสำหรับการรับสมัครและเกณฑ์คัดเลือกทุกรอบ TCAS ปัจจุบัน (เม.ย. 2569) อยู่ระหว่างเปิดรับสมัครรอบ 2 Quota ถึง 9 เมษายน 2569 [tcas.dusit.ac](https://tcas.dusit.ac.th/6640/)
+
+ข่าวสำคัญที่ถูกเผยแพร่อย่างกว้างขวางคือ **MOU ระหว่างกรมวิทยาศาสตร์การแพทย์กับมหาวิทยาลัยสวนดุสิต** ลงนามเมื่อ 6-7 มีนาคม 2567 มีระยะเวลา 5 ปี เพื่อร่วมผลิตและพัฒนากำลังคนด้านวิทยาศาสตร์การแพทย์ ตอบสนองต่อความขาดแคลนในระดับประเทศ ข่าวนี้ถูกรายงานทั้งจากเว็บไซต์มหาวิทยาลัย เว็บกรมวิทย์ฯ และสื่อภายนอกอย่าง Hfocus [dusit.ac](https://www.dusit.ac.th/home/2024/1231962.html)
+
+สำหรับผู้สนใจสมัครเรียน แนะนำให้ติดตาม **Facebook @MedSciSDU** และ **TikTok @medscisdu** เป็นหลัก เนื่องจากมีการอัปเดตข่าวรับสมัครและกิจกรรมอย่างสม่ำเสมอ รวมถึงคลิปแนะนำหลักสูตรที่เข้าใจง่าย สามารถติดต่อสอบถามได้ที่ โทร. 024239427 หรือ 0955127990 และอีเมล medsci.sdu@gmail.com [facebook](https://www.facebook.com/MedSciSDU/?locale=th_TH)

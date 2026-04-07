@@ -30,7 +30,8 @@ pnpm workspace monorepo using TypeScript. Contains the Medical Science program w
 - **Home page sections**: BreakingNewsTicker, HeroGrid (2:1), NewsGrid (4-col), FeaturedPosts (60/40), PostsList, Posts3ColSlider, LatestNews, ProfessorSpotlight, PostsCarousel, TabbedPosts, YouMissed
 - **CSS utilities**: `.news-card`, `.category-badge`, `.badge-*` (news/activity/research/announce/article/student/education), `.section-header-bar`, `.hero-overlay`, `.btn-red`, `.btn-gold`
 - **Breadcrumbs**: All subpages use PageHeader with teal background
-- **Placeholder images**: picsum.photos with seed-based URLs
+- **Images**: Real photos from medsci.dusit.ac.th and tcas.dusit.ac.th (imported as local assets via `@assets/` alias). No stock photos used.
+- **Chairman**: ผศ.ดร.ยุทธนา พิมพ์ทองงาม (Asst. Prof. Dr. Yutthana Phimthong-Ngam)
 
 ### api-server (/api)
 - **Type**: Express 5 API server
