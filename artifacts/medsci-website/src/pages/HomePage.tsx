@@ -1,16 +1,32 @@
 import { useState, useRef } from "react";
-import { Link } from "wouter";
 import { ChevronLeft, ChevronRight, Clock, User, Facebook, Mail, Globe } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 import chairmanImg from "@assets/chairman_yutthana.jpg";
-import workshopImg from "@assets/workshop_epidemiology.jpg";
 import tcasBannerImg from "@assets/tcas_banner.jpg";
 import sduCampusImg from "@assets/sdu_campus.jpg";
 import sduStudentsImg from "@assets/sdu_students.jpg";
-import sduCampusCoverImg from "@assets/sdu_campus_cover.jpg";
-import sduNursingImg from "@assets/sdu_nursing.jpg";
-import sduVideoThumbImg from "@assets/sdu_video_thumb.jpg";
+
+import imgWhiteCoat from "@assets/img_white_coat.jpg";
+import imgLabMicroscope from "@assets/img_lab_microscope.jpg";
+import imgMolecularResearch from "@assets/img_molecular_research.jpg";
+import imgAiMedical from "@assets/img_ai_medical.jpg";
+import imgHospital from "@assets/img_hospital.jpg";
+import imgStudentPresentation from "@assets/img_student_presentation.jpg";
+import imgCommunityHealth from "@assets/img_community_health.jpg";
+import imgStudyExam from "@assets/img_study_exam.jpg";
+import imgSports from "@assets/img_sports.jpg";
+import imgHerbalResearch from "@assets/img_herbal_research.jpg";
+import imgLabSafety from "@assets/img_lab_safety.jpg";
+import imgScienceCamp from "@assets/img_science_camp.jpg";
+import imgMedicalCareer from "@assets/img_medical_career.jpg";
+import imgGraduation from "@assets/img_graduation.jpg";
+import imgAssessment from "@assets/img_assessment.jpg";
+import imgPcrLab from "@assets/img_pcr_lab.jpg";
+import imgLabTour from "@assets/img_lab_tour.jpg";
+import imgResearchGrant from "@assets/img_research_grant.jpg";
+import imgSeminar from "@assets/img_seminar.jpg";
+import imgOrientation from "@assets/img_orientation.jpg";
 
 const LineSvg = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.81 2 10.5c0 4.08 3.42 7.5 8.05 8.28.31.07.74.21.85.49.1.25.06.64.03.89l-.14.84c-.04.25-.2.97.85.53s5.64-3.32 7.7-5.69C21.34 13.63 22 12.13 22 10.5 22 5.81 17.52 2 12 2z"/></svg>
@@ -48,78 +64,78 @@ const tickerNews = [
 ];
 
 const heroItems = [
-  { title: "พิธีรับเสื้อกาวน์นักศึกษาวิทยาศาสตร์การแพทย์ รุ่นที่ 5 ประจำปีการศึกษา 2568", badge: "กิจกรรม", badgeClass: "badge-activity", img: workshopImg, date: "15 มี.ค. 2569" },
+  { title: "พิธีรับเสื้อกาวน์นักศึกษาวิทยาศาสตร์การแพทย์ รุ่นที่ 5 ประจำปีการศึกษา 2568", badge: "กิจกรรม", badgeClass: "badge-activity", img: imgWhiteCoat, date: "15 มี.ค. 2569" },
   { title: "เปิดรับสมัครนักศึกษาใหม่ หลักสูตร วท.บ. วิทยาศาสตร์การแพทย์ TCAS 2569", badge: "ประกาศ", badgeClass: "badge-announce", img: tcasBannerImg, date: "1 เม.ย. 2569" },
-  { title: "ผลงานวิจัย Molecular Docking ของนักศึกษา MedSci คว้ารางวัลระดับชาติ", badge: "วิจัย", badgeClass: "badge-research", img: sduCampusCoverImg, date: "25 ก.พ. 2569" },
+  { title: "ผลงานวิจัย Molecular Docking ของนักศึกษา MedSci คว้ารางวัลระดับชาติ", badge: "วิจัย", badgeClass: "badge-research", img: imgMolecularResearch, date: "25 ก.พ. 2569" },
 ];
 
 const newsGridItems = [
-  { title: "กิจกรรม Open House เยี่ยมชมห้องปฏิบัติการวิทยาศาสตร์การแพทย์", badge: "กิจกรรม", badgeClass: "badge-activity", img: sduCampusImg, author: "ฝ่ายประชาสัมพันธ์", date: "5 เม.ย. 2569" },
-  { title: "อาจารย์หลักสูตรได้รับทุนวิจัยจากสำนักงานการวิจัยแห่งชาติ (วช.)", badge: "วิจัย", badgeClass: "badge-research", img: sduVideoThumbImg, author: "งานวิจัย", date: "2 เม.ย. 2569" },
-  { title: "นักศึกษา MedSci คว้ารางวัลนำเสนอผลงานในการประชุมวิชาการ", badge: "นักศึกษา", badgeClass: "badge-student", img: sduStudentsImg, author: "ฝ่ายกิจการ", date: "28 มี.ค. 2569" },
-  { title: "ประกาศตารางสอบกลางภาคเรียนที่ 2/2568", badge: "ประกาศ", badgeClass: "badge-announce", img: sduCampusCoverImg, author: "ฝ่ายวิชาการ", date: "20 มี.ค. 2569" },
+  { title: "กิจกรรม Open House เยี่ยมชมห้องปฏิบัติการวิทยาศาสตร์การแพทย์", badge: "กิจกรรม", badgeClass: "badge-activity", img: imgLabTour, author: "ฝ่ายประชาสัมพันธ์", date: "5 เม.ย. 2569" },
+  { title: "อาจารย์หลักสูตรได้รับทุนวิจัยจากสำนักงานการวิจัยแห่งชาติ (วช.)", badge: "วิจัย", badgeClass: "badge-research", img: imgResearchGrant, author: "งานวิจัย", date: "2 เม.ย. 2569" },
+  { title: "นักศึกษา MedSci คว้ารางวัลนำเสนอผลงานในการประชุมวิชาการ", badge: "นักศึกษา", badgeClass: "badge-student", img: imgStudentPresentation, author: "ฝ่ายกิจการ", date: "28 มี.ค. 2569" },
+  { title: "ประกาศตารางสอบกลางภาคเรียนที่ 2/2568", badge: "ประกาศ", badgeClass: "badge-announce", img: imgStudyExam, author: "ฝ่ายวิชาการ", date: "20 มี.ค. 2569" },
 ];
 
 const featuredMain = {
   title: "หลักสูตร วท.บ. วิทยาศาสตร์การแพทย์ — บูรณาการ AI กับวิทยาศาสตร์สุขภาพ",
   badge: "บทความ", badgeClass: "badge-article",
-  img: tcasBannerImg,
+  img: imgAiMedical,
   author: "ผศ.ดร.ยุทธนา พิมพ์ทองงาม", date: "10 เม.ย. 2569",
 };
 const featuredSide = [
-  { title: "แนะนำเส้นทางอาชีพสำหรับบัณฑิต MedSci", badge: "บทความ", badgeClass: "badge-article", img: sduStudentsImg, date: "8 เม.ย. 2569" },
-  { title: "ทุนการศึกษาสำหรับนักศึกษาวิทยาศาสตร์การแพทย์", badge: "ประกาศ", badgeClass: "badge-announce", img: sduCampusImg, date: "5 เม.ย. 2569" },
-  { title: "เทคนิคการเตรียมตัวสอบใบประกอบวิชาชีพ", badge: "การเรียน", badgeClass: "badge-education", img: sduNursingImg, date: "1 เม.ย. 2569" },
+  { title: "แนะนำเส้นทางอาชีพสำหรับบัณฑิต MedSci", badge: "บทความ", badgeClass: "badge-article", img: imgMedicalCareer, date: "8 เม.ย. 2569" },
+  { title: "ทุนการศึกษาสำหรับนักศึกษาวิทยาศาสตร์การแพทย์", badge: "ประกาศ", badgeClass: "badge-announce", img: imgGraduation, date: "5 เม.ย. 2569" },
+  { title: "เทคนิคการเตรียมตัวสอบใบประกอบวิชาชีพ", badge: "การเรียน", badgeClass: "badge-education", img: imgStudyExam, date: "1 เม.ย. 2569" },
 ];
 
 const activityPosts = [
-  { title: "กิจกรรมจิตอาสาตรวจสุขภาพชุมชน บางพลัด", badge: "กิจกรรม", badgeClass: "badge-activity", img: sduNursingImg, date: "7 เม.ย. 2569" },
-  { title: "ศึกษาดูงานโรงพยาบาลศิริราช ภาควิชาพยาธิวิทยา", badge: "กิจกรรม", badgeClass: "badge-activity", img: sduCampusCoverImg, date: "3 เม.ย. 2569" },
-  { title: "การแข่งขันตอบปัญหาวิชาการ Science Quiz", badge: "นักศึกษา", badgeClass: "badge-student", img: sduStudentsImg, date: "28 มี.ค. 2569" },
-  { title: "สัมมนาเชิงปฏิบัติการ Lab Safety Training", badge: "การเรียน", badgeClass: "badge-education", img: workshopImg, date: "22 มี.ค. 2569" },
-  { title: "ค่ายวิทยาศาสตร์การแพทย์ สำหรับนักเรียน ม.ปลาย", badge: "กิจกรรม", badgeClass: "badge-activity", img: sduCampusImg, date: "15 มี.ค. 2569" },
-  { title: "กีฬาสีนักศึกษาวิทยาศาสตร์และเทคโนโลยี", badge: "นักศึกษา", badgeClass: "badge-student", img: sduVideoThumbImg, date: "10 มี.ค. 2569" },
+  { title: "กิจกรรมจิตอาสาตรวจสุขภาพชุมชน บางพลัด", badge: "กิจกรรม", badgeClass: "badge-activity", img: imgCommunityHealth, date: "7 เม.ย. 2569" },
+  { title: "ศึกษาดูงานโรงพยาบาลศิริราช ภาควิชาพยาธิวิทยา", badge: "กิจกรรม", badgeClass: "badge-activity", img: imgHospital, date: "3 เม.ย. 2569" },
+  { title: "การแข่งขันตอบปัญหาวิชาการ Science Quiz", badge: "นักศึกษา", badgeClass: "badge-student", img: imgOrientation, date: "28 มี.ค. 2569" },
+  { title: "สัมมนาเชิงปฏิบัติการ Lab Safety Training", badge: "การเรียน", badgeClass: "badge-education", img: imgLabSafety, date: "22 มี.ค. 2569" },
+  { title: "ค่ายวิทยาศาสตร์การแพทย์ สำหรับนักเรียน ม.ปลาย", badge: "กิจกรรม", badgeClass: "badge-activity", img: imgScienceCamp, date: "15 มี.ค. 2569" },
+  { title: "กีฬาสีนักศึกษาวิทยาศาสตร์และเทคโนโลยี", badge: "นักศึกษา", badgeClass: "badge-student", img: imgSports, date: "10 มี.ค. 2569" },
 ];
 
 const researchPosts = [
-  { title: "การศึกษาฤทธิ์ต้านอนุมูลอิสระของสมุนไพรไทย", badge: "วิจัย", badgeClass: "badge-research", img: sduNursingImg, author: "ดร.ปิยวรรณ", date: "6 เม.ย. 2569" },
-  { title: "พัฒนาชุดตรวจวินิจฉัยโรคเบื้องต้นด้วย AI", badge: "วิจัย", badgeClass: "badge-research", img: sduCampusCoverImg, author: "ผศ.ดร.ยุทธนา", date: "1 เม.ย. 2569" },
-  { title: "Molecular Docking เพื่อค้นหายาต้านมะเร็งตัวใหม่", badge: "วิจัย", badgeClass: "badge-research", img: workshopImg, author: "ดร.เทวัญ", date: "25 มี.ค. 2569" },
+  { title: "การศึกษาฤทธิ์ต้านอนุมูลอิสระของสมุนไพรไทย", badge: "วิจัย", badgeClass: "badge-research", img: imgHerbalResearch, author: "ดร.ปิยวรรณ", date: "6 เม.ย. 2569" },
+  { title: "พัฒนาชุดตรวจวินิจฉัยโรคเบื้องต้นด้วย AI", badge: "วิจัย", badgeClass: "badge-research", img: imgAiMedical, author: "ผศ.ดร.ยุทธนา", date: "1 เม.ย. 2569" },
+  { title: "Molecular Docking เพื่อค้นหายาต้านมะเร็งตัวใหม่", badge: "วิจัย", badgeClass: "badge-research", img: imgMolecularResearch, author: "ดร.เทวัญ", date: "25 มี.ค. 2569" },
 ];
 
 const latestArticles = [
-  { title: "การประยุกต์ใช้ปัญญาประดิษฐ์ในห้องปฏิบัติการทางการแพทย์", badges: ["บทความ", "วิจัย"], badgeClasses: ["badge-article", "badge-research"], img: workshopImg, author: "ผศ.ดร.ยุทธนา พิมพ์ทองงาม", date: "9 เม.ย. 2569", excerpt: "ปัจจุบันเทคโนโลยี AI ถูกนำมาประยุกต์ใช้ในงานวิทยาศาสตร์การแพทย์มากขึ้น ตั้งแต่การวิเคราะห์ผลตรวจเลือด..." },
-  { title: "เส้นทางอาชีพสำหรับบัณฑิตวิทยาศาสตร์การแพทย์ในยุคดิจิทัล", badges: ["บทความ"], badgeClasses: ["badge-article"], img: sduStudentsImg, author: "ดร.ปิยวรรณ สุวรรณ", date: "5 เม.ย. 2569", excerpt: "บัณฑิตสาขาวิทยาศาสตร์การแพทย์สามารถทำงานได้หลากหลายสาขา ทั้งในภาครัฐและเอกชน..." },
-  { title: "ความสำคัญของ Good Laboratory Practice (GLP) ในงานวิจัยทางการแพทย์", badges: ["การเรียน"], badgeClasses: ["badge-education"], img: sduCampusImg, author: "ดร.เทวัญ อัครจีระพงษ์", date: "1 เม.ย. 2569", excerpt: "GLP เป็นมาตรฐานสำคัญในการดำเนินการวิจัยทางการแพทย์ เพื่อให้ได้ผลที่น่าเชื่อถือและปลอดภัย..." },
-  { title: "นวัตกรรมการตรวจวินิจฉัยโรคในระดับโมเลกุล", badges: ["วิจัย", "บทความ"], badgeClasses: ["badge-research", "badge-article"], img: sduVideoThumbImg, author: "ดร.สมชาย ประเสริฐ", date: "28 มี.ค. 2569", excerpt: "เทคนิค PCR และ Next Generation Sequencing กำลังเปลี่ยนแปลงวงการแพทย์..." },
+  { title: "การประยุกต์ใช้ปัญญาประดิษฐ์ในห้องปฏิบัติการทางการแพทย์", badges: ["บทความ", "วิจัย"], badgeClasses: ["badge-article", "badge-research"], img: imgAiMedical, author: "ผศ.ดร.ยุทธนา พิมพ์ทองงาม", date: "9 เม.ย. 2569", excerpt: "ปัจจุบันเทคโนโลยี AI ถูกนำมาประยุกต์ใช้ในงานวิทยาศาสตร์การแพทย์มากขึ้น ตั้งแต่การวิเคราะห์ผลตรวจเลือด..." },
+  { title: "เส้นทางอาชีพสำหรับบัณฑิตวิทยาศาสตร์การแพทย์ในยุคดิจิทัล", badges: ["บทความ"], badgeClasses: ["badge-article"], img: imgMedicalCareer, author: "ดร.ปิยวรรณ สุวรรณ", date: "5 เม.ย. 2569", excerpt: "บัณฑิตสาขาวิทยาศาสตร์การแพทย์สามารถทำงานได้หลากหลายสาขา ทั้งในภาครัฐและเอกชน..." },
+  { title: "ความสำคัญของ Good Laboratory Practice (GLP) ในงานวิจัยทางการแพทย์", badges: ["การเรียน"], badgeClasses: ["badge-education"], img: imgLabMicroscope, author: "ดร.เทวัญ อัครจีระพงษ์", date: "1 เม.ย. 2569", excerpt: "GLP เป็นมาตรฐานสำคัญในการดำเนินการวิจัยทางการแพทย์ เพื่อให้ได้ผลที่น่าเชื่อถือและปลอดภัย..." },
+  { title: "นวัตกรรมการตรวจวินิจฉัยโรคในระดับโมเลกุล", badges: ["วิจัย", "บทความ"], badgeClasses: ["badge-research", "badge-article"], img: imgPcrLab, author: "ดร.สมชาย ประเสริฐ", date: "28 มี.ค. 2569", excerpt: "เทคนิค PCR และ Next Generation Sequencing กำลังเปลี่ยนแปลงวงการแพทย์..." },
 ];
 
 const tabbedData: Record<string, typeof activityPosts> = {
   trending: [
-    { title: "AI กับอนาคตวิทยาศาสตร์การแพทย์", badge: "บทความ", badgeClass: "badge-article", img: sduCampusCoverImg, date: "9 เม.ย." },
+    { title: "AI กับอนาคตวิทยาศาสตร์การแพทย์", badge: "บทความ", badgeClass: "badge-article", img: imgAiMedical, date: "9 เม.ย." },
     { title: "เปิดรับสมัคร TCAS รอบ 2/2569", badge: "ประกาศ", badgeClass: "badge-announce", img: tcasBannerImg, date: "8 เม.ย." },
-    { title: "นักศึกษาคว้ารางวัลวิจัย", badge: "นักศึกษา", badgeClass: "badge-student", img: sduStudentsImg, date: "7 เม.ย." },
-    { title: "กิจกรรม Lab Safety Day", badge: "กิจกรรม", badgeClass: "badge-activity", img: workshopImg, date: "5 เม.ย." },
+    { title: "นักศึกษาคว้ารางวัลวิจัย", badge: "นักศึกษา", badgeClass: "badge-student", img: imgStudentPresentation, date: "7 เม.ย." },
+    { title: "กิจกรรม Lab Safety Day", badge: "กิจกรรม", badgeClass: "badge-activity", img: imgLabSafety, date: "5 เม.ย." },
   ],
   popular: [
-    { title: "แนะนำเส้นทางอาชีพบัณฑิต MedSci", badge: "บทความ", badgeClass: "badge-article", img: sduStudentsImg, date: "6 เม.ย." },
+    { title: "แนะนำเส้นทางอาชีพบัณฑิต MedSci", badge: "บทความ", badgeClass: "badge-article", img: imgMedicalCareer, date: "6 เม.ย." },
     { title: "หลักสูตรใหม่ พ.ศ. 2567", badge: "ข่าว", badgeClass: "badge-news", img: sduCampusImg, date: "3 เม.ย." },
-    { title: "เยี่ยมชมห้อง Lab จุลชีววิทยา", badge: "กิจกรรม", badgeClass: "badge-activity", img: workshopImg, date: "1 เม.ย." },
-    { title: "ทุนวิจัยจาก วช. ประจำปี 2569", badge: "วิจัย", badgeClass: "badge-research", img: sduVideoThumbImg, date: "28 มี.ค." },
+    { title: "เยี่ยมชมห้อง Lab จุลชีววิทยา", badge: "กิจกรรม", badgeClass: "badge-activity", img: imgLabMicroscope, date: "1 เม.ย." },
+    { title: "ทุนวิจัยจาก วช. ประจำปี 2569", badge: "วิจัย", badgeClass: "badge-research", img: imgResearchGrant, date: "28 มี.ค." },
   ],
   latest: [
-    { title: "ประกาศรายชื่อผู้มีสิทธิ์สอบสัมภาษณ์", badge: "ประกาศ", badgeClass: "badge-announce", img: tcasBannerImg, date: "9 เม.ย." },
-    { title: "เสวนาวิชาการ: Biomarkers in Cancer", badge: "วิจัย", badgeClass: "badge-research", img: sduNursingImg, date: "7 เม.ย." },
-    { title: "ปฐมนิเทศนักศึกษาฝึกงาน", badge: "การเรียน", badgeClass: "badge-education", img: sduCampusCoverImg, date: "4 เม.ย." },
-    { title: "รับสมัครผู้ช่วยวิจัย 2 ตำแหน่ง", badge: "ประกาศ", badgeClass: "badge-announce", img: sduCampusImg, date: "2 เม.ย." },
+    { title: "ประกาศรายชื่อผู้มีสิทธิ์สอบสัมภาษณ์", badge: "ประกาศ", badgeClass: "badge-announce", img: imgStudyExam, date: "9 เม.ย." },
+    { title: "เสวนาวิชาการ: Biomarkers in Cancer", badge: "วิจัย", badgeClass: "badge-research", img: imgSeminar, date: "7 เม.ย." },
+    { title: "ปฐมนิเทศนักศึกษาฝึกงาน", badge: "การเรียน", badgeClass: "badge-education", img: imgOrientation, date: "4 เม.ย." },
+    { title: "รับสมัครผู้ช่วยวิจัย 2 ตำแหน่ง", badge: "ประกาศ", badgeClass: "badge-announce", img: imgResearchGrant, date: "2 เม.ย." },
   ],
 };
 
 const youMissedItems = [
-  { title: "ผลการตรวจประเมิน AUN-QA 4.0 ระดับ Adequate", badge: "ประกาศ", badgeClass: "badge-announce", img: sduCampusCoverImg },
-  { title: "บรรยากาศห้องปฏิบัติการ Molecular Biology", badge: "การเรียน", badgeClass: "badge-education", img: workshopImg },
+  { title: "ผลการตรวจประเมิน AUN-QA 4.0 ระดับ Adequate", badge: "ประกาศ", badgeClass: "badge-announce", img: imgAssessment },
+  { title: "บรรยากาศห้องปฏิบัติการ Molecular Biology", badge: "การเรียน", badgeClass: "badge-education", img: imgLabMicroscope },
   { title: "กิจกรรมรับน้องสร้างสรรค์ MedSci 2568", badge: "นักศึกษา", badgeClass: "badge-student", img: sduStudentsImg },
-  { title: "นักศึกษาฝึกงาน ณ โรงพยาบาลศิริราช", badge: "กิจกรรม", badgeClass: "badge-activity", img: sduNursingImg },
+  { title: "นักศึกษาฝึกงาน ณ โรงพยาบาลศิริราช", badge: "กิจกรรม", badgeClass: "badge-activity", img: imgHospital },
 ];
 
 function BreakingNewsTicker() {
