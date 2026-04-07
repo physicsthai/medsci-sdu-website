@@ -1,567 +1,448 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useRef } from "react";
 import { Link } from "wouter";
-import {
-  ArrowRight, ArrowLeft, BookOpen, Users, Microscope, Award, GraduationCap,
-  Calendar, FileText, ChevronRight, Brain, Briefcase, Facebook, Shield,
-  Phone, Mail, MapPin, Clock
-} from "lucide-react";
-import FacebookFeed from "@/components/FacebookFeed";
+import { ChevronLeft, ChevronRight, Clock, User, Facebook, Mail, Globe } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-const heroSlides = [
-  {
-    category: "ประกาศ",
-    badge: "badge-admission",
-    date: "15 มีนาคม 2568",
-    title: "เปิดรับสมัครนักศึกษาใหม่ ปีการศึกษา 2568",
-    excerpt: "สาขาวิชาวิทยาศาสตร์การแพทย์เปิดรับสมัครนักศึกษาใหม่ หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิทยาศาสตร์การแพทย์ (หลักสูตรใหม่ พ.ศ. 2567)",
-    link: "/admissions",
-    color: "from-blue-900/80 to-navy/90",
-  },
-  {
-    category: "วิชาการ",
-    badge: "badge-academic",
-    date: "8 มีนาคม 2568",
-    title: "หลักสูตร วท.บ. วิทยาศาสตร์การแพทย์ — บูรณาการ AI กับวิทยาศาสตร์สุขภาพ",
-    excerpt: "หลักสูตรใหม่ 2567 เน้นบูรณาการปัญญาประดิษฐ์ เทคโนโลยีดิจิทัล และวิทยาการข้อมูลเข้ากับวิทยาศาสตร์การแพทย์",
-    link: "/curriculum",
-    color: "from-emerald-900/80 to-navy/90",
-  },
-  {
-    category: "กิจกรรม",
-    badge: "badge-activity",
-    date: "1 มีนาคม 2568",
-    title: "นักศึกษาได้รับรางวัลการแข่งขันวิชาการระดับชาติ",
-    excerpt: "นักศึกษาชั้นปีที่ 3 คว้ารางวัลชนะเลิศการนำเสนอผลงานวิชาการในการประชุมวิชาการระดับชาติ",
-    link: "/news",
-    color: "from-orange-900/80 to-navy/90",
-  },
-  {
-    category: "ประกันคุณภาพ",
-    badge: "badge-qa",
-    date: "5 กรกฎาคม 2568",
-    title: "ผลการตรวจประเมิน AUN-QA Version 4.0 — Adequate as Expected",
-    excerpt: "หลักสูตรผ่านการตรวจประเมินมาตรฐานคุณภาพ AUN-QA ครบทั้ง 8 เกณฑ์ จากคณะกรรมการผู้ทรงคุณวุฒิ",
-    link: "/quality-assurance",
-    color: "from-red-900/80 to-navy/90",
-  },
-];
+const LineSvg = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.81 2 10.5c0 4.08 3.42 7.5 8.05 8.28.31.07.74.21.85.49.1.25.06.64.03.89l-.14.84c-.04.25-.2.97.85.53s5.64-3.32 7.7-5.69C21.34 13.63 22 12.13 22 10.5 22 5.81 17.52 2 12 2z"/></svg>
+);
 
-const newsItems = [
-  {
-    id: 1, date: "15 มีนาคม 2568", category: "ประกาศ", badge: "badge-admission",
-    title: "เปิดรับสมัครนักศึกษาใหม่ ปีการศึกษา 2568",
-    excerpt: "สาขาวิชาวิทยาศาสตร์การแพทย์เปิดรับสมัครนักศึกษาใหม่ประจำปีการศึกษา 2568 ตั้งแต่บัดนี้เป็นต้นไป",
-  },
-  {
-    id: 2, date: "8 มีนาคม 2568", category: "กิจกรรม", badge: "badge-activity",
-    title: "นักศึกษาได้รับรางวัลการแข่งขันวิชาการระดับชาติ",
-    excerpt: "นักศึกษาชั้นปีที่ 3 คว้ารางวัลชนะเลิศการนำเสนอผลงานวิชาการในการประชุมวิชาการระดับชาติ",
-  },
-  {
-    id: 3, date: "1 มีนาคม 2568", category: "วิชาการ", badge: "badge-academic",
-    title: "โครงการแลกเปลี่ยนนักศึกษาระหว่างประเทศ",
-    excerpt: "เปิดโอกาสให้นักศึกษาเข้าร่วมโครงการแลกเปลี่ยนกับมหาวิทยาลัยชั้นนำในต่างประเทศ",
-  },
-  {
-    id: 4, date: "20 กุมภาพันธ์ 2568", category: "วิจัย", badge: "badge-research",
-    title: "ผลงานวิจัยด้านวิทยาศาสตร์สุขภาพและ AI ได้รับการตีพิมพ์",
-    excerpt: "ผลงานวิจัยของอาจารย์ประจำหลักสูตรได้รับการตีพิมพ์ในวารสารระดับนานาชาติ",
-  },
-];
-
-const tags = [
-  { label: "#ข่าวหลักสูตร", href: "/news" },
-  { label: "#วิจัย", href: "/research" },
-  { label: "#กิจกรรมนักศึกษา", href: "/gallery" },
-  { label: "#ประกันคุณภาพ", href: "/quality-assurance" },
-  { label: "#รับสมัคร", href: "/admissions" },
-  { label: "#ผลงาน", href: "/research" },
-  { label: "#AUN-QA", href: "/quality-assurance" },
-  { label: "#AI+MedSci", href: "/about" },
-];
-
-const highlights = [
-  { icon: Brain, title: "AI + วิทยาศาสตร์การแพทย์", desc: "บูรณาการปัญญาประดิษฐ์ เทคโนโลยีดิจิทัล และวิทยาการข้อมูลเข้ากับวิทยาศาสตร์การแพทย์" },
-  { icon: Microscope, title: "ปฏิบัติการจริง", desc: "ฝึกปฏิบัติการทางห้องปฏิบัติการทันสมัย พร้อมสหกิจศึกษา ≥ 600 ชั่วโมง" },
-  { icon: Briefcase, title: "ธุรกิจ + กฎหมายสุขภาพ", desc: "เรียนรู้การเป็นผู้ประกอบการสุขภาพ การตลาดดิจิทัล และกฎหมายการแพทย์" },
-  { icon: Award, title: "6 อาชีพหลังจบ", desc: "นักวิทยาศาสตร์การแพทย์ นักเทคโนโลยีเครื่องมือแพทย์ สารสนเทศสุขภาพ ผู้ช่วยวิจัย และอื่น ๆ" },
-];
-
-const sidebarCategories = [
-  { label: "ข่าวสาร", count: 5, href: "/news", color: "bg-blue-500" },
-  { label: "วิจัย", count: 3, href: "/research", color: "bg-purple-500" },
-  { label: "กิจกรรม", count: 4, href: "/gallery", color: "bg-orange-500" },
-  { label: "ประกันคุณภาพ", count: 8, href: "/quality-assurance", color: "bg-red-500" },
-  { label: "รับสมัคร", count: 2, href: "/admissions", color: "bg-amber-500" },
-];
-
-export default function HomePage() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(nextSlide, 6000);
-    return () => clearInterval(timer);
-  }, [nextSlide]);
-
+function SectionHeader({ title, slider, onPrev, onNext }: { title: string; slider?: boolean; onPrev?: () => void; onNext?: () => void }) {
   return (
-    <>
-      <section className="relative bg-navy overflow-hidden" aria-label="Top Stories">
-        <div className="container mx-auto px-4 py-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div className="lg:col-span-2 relative bg-navy-dark min-h-[380px] md:min-h-[420px] overflow-hidden group">
-              {heroSlides.map((slide, idx) => (
-                <div
-                  key={idx}
-                  className={`absolute inset-0 transition-opacity duration-700 ${
-                    idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
-                  }`}
-                >
-                  <div className={`absolute inset-0 bg-gradient-to-t ${slide.color}`} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-20">
-                    <span className={`category-badge ${slide.badge} mb-3 inline-block`}>{slide.category}</span>
-                    <h2 className="text-xl md:text-2xl lg:text-3xl font-extrabold text-white leading-tight mb-3">
-                      {slide.title}
-                    </h2>
-                    <p className="text-white/70 text-sm mb-4 max-w-xl leading-relaxed line-clamp-2">{slide.excerpt}</p>
-                    <div className="flex items-center gap-4">
-                      <Link href={slide.link} className="btn-gold text-xs inline-flex items-center gap-1.5">
-                        อ่านต่อ <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                      <span className="text-white/40 text-xs flex items-center gap-1">
-                        <Clock className="w-3 h-3" /> {slide.date}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-
-              <button
-                onClick={prevSlide}
-                className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 bg-black/40 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-all opacity-0 group-hover:opacity-100"
-                aria-label="Previous slide"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={nextSlide}
-                className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 bg-black/40 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-all opacity-0 group-hover:opacity-100"
-                aria-label="Next slide"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-30 flex gap-1.5">
-                {heroSlides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setCurrentSlide(idx)}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      idx === currentSlide ? "bg-gold w-5" : "bg-white/40 hover:bg-white/60"
-                    }`}
-                    aria-label={`Slide ${idx + 1}`}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              {heroSlides.slice(1, 4).map((slide, idx) => (
-                <Link
-                  key={idx}
-                  href={slide.link}
-                  className="relative bg-navy-dark p-5 flex-1 group overflow-hidden hover:bg-navy-dark/70 transition-colors border border-white/5"
-                >
-                  <span className={`category-badge ${slide.badge} text-[9px] mb-2 inline-block`}>{slide.category}</span>
-                  <h3 className="text-sm font-bold text-white leading-snug group-hover:text-gold transition-colors line-clamp-2">
-                    {slide.title}
-                  </h3>
-                  <span className="text-white/30 text-xs mt-2 flex items-center gap-1">
-                    <Clock className="w-3 h-3" /> {slide.date}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
+    <div className="section-header-bar flex items-end justify-between">
+      <span>{title}</span>
+      {slider && (
+        <div className="flex gap-2 mb-1">
+          <button onClick={onPrev} className="w-9 h-9 rounded-full border border-[#ddd] flex items-center justify-center text-[#999] hover:text-[#0d6e6e] hover:border-[#0d6e6e] transition-colors"><ChevronLeft className="w-4 h-4" /></button>
+          <button onClick={onNext} className="w-9 h-9 rounded-full border border-[#ddd] flex items-center justify-center text-[#999] hover:text-[#0d6e6e] hover:border-[#0d6e6e] transition-colors"><ChevronRight className="w-4 h-4" /></button>
         </div>
-      </section>
+      )}
+    </div>
+  );
+}
 
-      <section className="bg-card border-b border-border py-3" aria-label="Popular tags">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
-            <span className="text-xs font-bold text-foreground/50 uppercase tracking-wider flex-shrink-0">Popular:</span>
-            {tags.map((tag) => (
-              <Link key={tag.label} href={tag.href} className="tag-pill flex-shrink-0 whitespace-nowrap">
-                {tag.label}
-              </Link>
+function RevealSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const { ref, isVisible } = useScrollReveal();
+  return (
+    <section ref={ref} className={`transition-all duration-600 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"} ${className}`}>
+      {children}
+    </section>
+  );
+}
+
+const tickerNews = [
+  "เปิดรับสมัครนักศึกษาใหม่ ปีการศึกษา 2569",
+  "พิธีรับเสื้อกาวน์นักศึกษาวิทยาศาสตร์การแพทย์ รุ่นที่ 5",
+  "ผลงานวิจัยนักศึกษาได้รับรางวัลระดับชาติ",
+  "กิจกรรม Open House เยี่ยมชมห้องปฏิบัติการ",
+  "อาจารย์หลักสูตร MedSci ได้รับทุนวิจัยจาก วช.",
+];
+
+const heroItems = [
+  { title: "พิธีรับเสื้อกาวน์นักศึกษาวิทยาศาสตร์การแพทย์ รุ่นที่ 5 ประจำปีการศึกษา 2568", badge: "กิจกรรม", badgeClass: "badge-activity", img: "https://picsum.photos/seed/medsci-hero1/900/600", date: "15 มี.ค. 2569" },
+  { title: "เปิดรับสมัครนักศึกษาใหม่ หลักสูตร วท.บ. วิทยาศาสตร์การแพทย์ TCAS 2569", badge: "ประกาศ", badgeClass: "badge-announce", img: "https://picsum.photos/seed/medsci-hero2/500/350", date: "1 เม.ย. 2569" },
+  { title: "ผลงานวิจัย Molecular Docking ของนักศึกษา MedSci คว้ารางวัลระดับชาติ", badge: "วิจัย", badgeClass: "badge-research", img: "https://picsum.photos/seed/medsci-hero3/500/350", date: "25 ก.พ. 2569" },
+];
+
+const newsGridItems = [
+  { title: "กิจกรรม Open House เยี่ยมชมห้องปฏิบัติการวิทยาศาสตร์การแพทย์", badge: "กิจกรรม", badgeClass: "badge-activity", img: "https://picsum.photos/seed/news1/400/250", author: "ฝ่ายประชาสัมพันธ์", date: "5 เม.ย. 2569" },
+  { title: "อาจารย์หลักสูตรได้รับทุนวิจัยจากสำนักงานการวิจัยแห่งชาติ (วช.)", badge: "วิจัย", badgeClass: "badge-research", img: "https://picsum.photos/seed/news2/400/250", author: "งานวิจัย", date: "2 เม.ย. 2569" },
+  { title: "นักศึกษา MedSci คว้ารางวัลนำเสนอผลงานในการประชุมวิชาการ", badge: "นักศึกษา", badgeClass: "badge-student", img: "https://picsum.photos/seed/news3/400/250", author: "ฝ่ายกิจการ", date: "28 มี.ค. 2569" },
+  { title: "ประกาศตารางสอบกลางภาคเรียนที่ 2/2568", badge: "ประกาศ", badgeClass: "badge-announce", img: "https://picsum.photos/seed/news4/400/250", author: "ฝ่ายวิชาการ", date: "20 มี.ค. 2569" },
+];
+
+const featuredMain = {
+  title: "หลักสูตร วท.บ. วิทยาศาสตร์การแพทย์ — บูรณาการ AI กับวิทยาศาสตร์สุขภาพ",
+  badge: "บทความ", badgeClass: "badge-article",
+  img: "https://picsum.photos/seed/featured-main/700/450",
+  author: "ผศ.ดร.สุระศักดิ์ แก้วเจริญ", date: "10 เม.ย. 2569",
+};
+const featuredSide = [
+  { title: "แนะนำเส้นทางอาชีพสำหรับบัณฑิต MedSci", badge: "บทความ", badgeClass: "badge-article", img: "https://picsum.photos/seed/feat1/200/140", date: "8 เม.ย. 2569" },
+  { title: "ทุนการศึกษาสำหรับนักศึกษาวิทยาศาสตร์การแพทย์", badge: "ประกาศ", badgeClass: "badge-announce", img: "https://picsum.photos/seed/feat2/200/140", date: "5 เม.ย. 2569" },
+  { title: "เทคนิคการเตรียมตัวสอบใบประกอบวิชาชีพ", badge: "การเรียน", badgeClass: "badge-education", img: "https://picsum.photos/seed/feat3/200/140", date: "1 เม.ย. 2569" },
+];
+
+const activityPosts = [
+  { title: "กิจกรรมจิตอาสาตรวจสุขภาพชุมชน บางพลัด", badge: "กิจกรรม", badgeClass: "badge-activity", img: "https://picsum.photos/seed/act1/100/70", date: "7 เม.ย. 2569" },
+  { title: "ศึกษาดูงานโรงพยาบาลศิริราช ภาควิชาพยาธิวิทยา", badge: "กิจกรรม", badgeClass: "badge-activity", img: "https://picsum.photos/seed/act2/100/70", date: "3 เม.ย. 2569" },
+  { title: "การแข่งขันตอบปัญหาวิชาการ Science Quiz", badge: "นักศึกษา", badgeClass: "badge-student", img: "https://picsum.photos/seed/act3/100/70", date: "28 มี.ค. 2569" },
+  { title: "สัมมนาเชิงปฏิบัติการ Lab Safety Training", badge: "การเรียน", badgeClass: "badge-education", img: "https://picsum.photos/seed/act4/100/70", date: "22 มี.ค. 2569" },
+  { title: "ค่ายวิทยาศาสตร์การแพทย์ สำหรับนักเรียน ม.ปลาย", badge: "กิจกรรม", badgeClass: "badge-activity", img: "https://picsum.photos/seed/act5/100/70", date: "15 มี.ค. 2569" },
+  { title: "กีฬาสีนักศึกษาวิทยาศาสตร์และเทคโนโลยี", badge: "นักศึกษา", badgeClass: "badge-student", img: "https://picsum.photos/seed/act6/100/70", date: "10 มี.ค. 2569" },
+];
+
+const researchPosts = [
+  { title: "การศึกษาฤทธิ์ต้านอนุมูลอิสระของสมุนไพรไทย", badge: "วิจัย", badgeClass: "badge-research", img: "https://picsum.photos/seed/res1/400/250", author: "ดร.ปิยวรรณ", date: "6 เม.ย. 2569" },
+  { title: "พัฒนาชุดตรวจวินิจฉัยโรคเบื้องต้นด้วย AI", badge: "วิจัย", badgeClass: "badge-research", img: "https://picsum.photos/seed/res2/400/250", author: "ผศ.ดร.สุระศักดิ์", date: "1 เม.ย. 2569" },
+  { title: "Molecular Docking เพื่อค้นหายาต้านมะเร็งตัวใหม่", badge: "วิจัย", badgeClass: "badge-research", img: "https://picsum.photos/seed/res3/400/250", author: "ดร.เทวัญ", date: "25 มี.ค. 2569" },
+];
+
+const latestArticles = [
+  { title: "การประยุกต์ใช้ปัญญาประดิษฐ์ในห้องปฏิบัติการทางการแพทย์", badges: ["บทความ", "วิจัย"], badgeClasses: ["badge-article", "badge-research"], img: "https://picsum.photos/seed/latest1/400/260", author: "ผศ.ดร.สุระศักดิ์ แก้วเจริญ", date: "9 เม.ย. 2569", excerpt: "ปัจจุบันเทคโนโลยี AI ถูกนำมาประยุกต์ใช้ในงานวิทยาศาสตร์การแพทย์มากขึ้น ตั้งแต่การวิเคราะห์ผลตรวจเลือด..." },
+  { title: "เส้นทางอาชีพสำหรับบัณฑิตวิทยาศาสตร์การแพทย์ในยุคดิจิทัล", badges: ["บทความ"], badgeClasses: ["badge-article"], img: "https://picsum.photos/seed/latest2/400/260", author: "ดร.ปิยวรรณ สุวรรณ", date: "5 เม.ย. 2569", excerpt: "บัณฑิตสาขาวิทยาศาสตร์การแพทย์สามารถทำงานได้หลากหลายสาขา ทั้งในภาครัฐและเอกชน..." },
+  { title: "ความสำคัญของ Good Laboratory Practice (GLP) ในงานวิจัยทางการแพทย์", badges: ["การเรียน"], badgeClasses: ["badge-education"], img: "https://picsum.photos/seed/latest3/400/260", author: "ดร.เทวัญ อัครจีระพงษ์", date: "1 เม.ย. 2569", excerpt: "GLP เป็นมาตรฐานสำคัญในการดำเนินการวิจัยทางการแพทย์ เพื่อให้ได้ผลที่น่าเชื่อถือและปลอดภัย..." },
+  { title: "นวัตกรรมการตรวจวินิจฉัยโรคในระดับโมเลกุล", badges: ["วิจัย", "บทความ"], badgeClasses: ["badge-research", "badge-article"], img: "https://picsum.photos/seed/latest4/400/260", author: "ดร.สมชาย ประเสริฐ", date: "28 มี.ค. 2569", excerpt: "เทคนิค PCR และ Next Generation Sequencing กำลังเปลี่ยนแปลงวงการแพทย์..." },
+];
+
+const tabbedData: Record<string, typeof activityPosts> = {
+  trending: [
+    { title: "AI กับอนาคตวิทยาศาสตร์การแพทย์", badge: "บทความ", badgeClass: "badge-article", img: "https://picsum.photos/seed/tab1/100/70", date: "9 เม.ย." },
+    { title: "เปิดรับสมัคร TCAS รอบ 2/2569", badge: "ประกาศ", badgeClass: "badge-announce", img: "https://picsum.photos/seed/tab2/100/70", date: "8 เม.ย." },
+    { title: "นักศึกษาคว้ารางวัลวิจัย", badge: "นักศึกษา", badgeClass: "badge-student", img: "https://picsum.photos/seed/tab3/100/70", date: "7 เม.ย." },
+    { title: "กิจกรรม Lab Safety Day", badge: "กิจกรรม", badgeClass: "badge-activity", img: "https://picsum.photos/seed/tab4/100/70", date: "5 เม.ย." },
+  ],
+  popular: [
+    { title: "แนะนำเส้นทางอาชีพบัณฑิต MedSci", badge: "บทความ", badgeClass: "badge-article", img: "https://picsum.photos/seed/tab5/100/70", date: "6 เม.ย." },
+    { title: "หลักสูตรใหม่ พ.ศ. 2567", badge: "ข่าว", badgeClass: "badge-news", img: "https://picsum.photos/seed/tab6/100/70", date: "3 เม.ย." },
+    { title: "เยี่ยมชมห้อง Lab จุลชีววิทยา", badge: "กิจกรรม", badgeClass: "badge-activity", img: "https://picsum.photos/seed/tab7/100/70", date: "1 เม.ย." },
+    { title: "ทุนวิจัยจาก วช. ประจำปี 2569", badge: "วิจัย", badgeClass: "badge-research", img: "https://picsum.photos/seed/tab8/100/70", date: "28 มี.ค." },
+  ],
+  latest: [
+    { title: "ประกาศรายชื่อผู้มีสิทธิ์สอบสัมภาษณ์", badge: "ประกาศ", badgeClass: "badge-announce", img: "https://picsum.photos/seed/tab9/100/70", date: "9 เม.ย." },
+    { title: "เสวนาวิชาการ: Biomarkers in Cancer", badge: "วิจัย", badgeClass: "badge-research", img: "https://picsum.photos/seed/tab10/100/70", date: "7 เม.ย." },
+    { title: "ปฐมนิเทศนักศึกษาฝึกงาน", badge: "การเรียน", badgeClass: "badge-education", img: "https://picsum.photos/seed/tab11/100/70", date: "4 เม.ย." },
+    { title: "รับสมัครผู้ช่วยวิจัย 2 ตำแหน่ง", badge: "ประกาศ", badgeClass: "badge-announce", img: "https://picsum.photos/seed/tab12/100/70", date: "2 เม.ย." },
+  ],
+};
+
+const youMissedItems = [
+  { title: "ผลการตรวจประเมิน AUN-QA 4.0 ระดับ Adequate", badge: "ประกาศ", badgeClass: "badge-announce", img: "https://picsum.photos/seed/miss1/400/300" },
+  { title: "บรรยากาศห้องปฏิบัติการ Molecular Biology", badge: "การเรียน", badgeClass: "badge-education", img: "https://picsum.photos/seed/miss2/400/300" },
+  { title: "กิจกรรมรับน้องสร้างสรรค์ MedSci 2568", badge: "นักศึกษา", badgeClass: "badge-student", img: "https://picsum.photos/seed/miss3/400/300" },
+  { title: "นักศึกษาฝึกงาน ณ โรงพยาบาลศิริราช", badge: "กิจกรรม", badgeClass: "badge-activity", img: "https://picsum.photos/seed/miss4/400/300" },
+];
+
+function BreakingNewsTicker() {
+  return (
+    <div className="bg-white dark:bg-[#1e1e30] border-b border-[#eee] dark:border-[#333] h-[45px] flex items-center overflow-hidden">
+      <div className="max-w-[1200px] mx-auto px-4 flex items-center w-full gap-4">
+        <span
+          className="flex-shrink-0 text-white font-bold text-xs uppercase px-4 py-1.5"
+          style={{ background: "#e74c3c", animation: "pulse-badge 2s ease-in-out infinite" }}
+        >
+          ข่าวล่าสุด
+        </span>
+        <div className="overflow-hidden flex-1 relative">
+          <div className="flex whitespace-nowrap hover:[animation-play-state:paused]" style={{ animation: "marquee 25s linear infinite" }}>
+            {[...tickerNews, ...tickerNews].map((t, i) => (
+              <span key={i} className="text-sm text-[#333] dark:text-[#ccc] mx-4">
+                {t} <span className="mx-2 text-[#ccc]">●</span>
+              </span>
             ))}
           </div>
         </div>
-      </section>
+      </div>
+    </div>
+  );
+}
 
-      <div className="container mx-auto px-4 py-8 md:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-10">
-
-            <section aria-labelledby="news-heading">
-              <div className="section-header">
-                <h2 id="news-heading" className="section-title">ข่าวเด่น / Special Report</h2>
-                <Link href="/news" className="text-xs font-semibold text-gold flex items-center gap-1 hover:underline">
-                  ดูทั้งหมด <ChevronRight className="w-3 h-3" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <article className="news-card md:row-span-2">
-                  <div className="relative h-48 md:h-full bg-gradient-to-br from-navy to-blue-900 overflow-hidden flex items-end">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                    <div className="relative p-5 z-10">
-                      <span className={`category-badge ${newsItems[0].badge} mb-2 inline-block`}>{newsItems[0].category}</span>
-                      <h3 className="text-lg font-extrabold text-white leading-snug mb-2">{newsItems[0].title}</h3>
-                      <p className="text-white/60 text-sm leading-relaxed line-clamp-3">{newsItems[0].excerpt}</p>
-                      <div className="flex items-center gap-3 mt-3">
-                        <span className="text-white/40 text-xs flex items-center gap-1"><Clock className="w-3 h-3" /> {newsItems[0].date}</span>
-                        <Link href="/news" className="text-gold text-xs font-semibold hover:underline">อ่านต่อ →</Link>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-
-                <div className="flex flex-col gap-4">
-                  {newsItems.slice(1).map((item, idx) => (
-                    <article key={item.id} className="news-card flex gap-4 p-4">
-                      <div className="w-10 h-10 bg-muted flex items-center justify-center flex-shrink-0 text-lg font-extrabold text-muted-foreground">
-                        {String(idx + 2).padStart(2, "0")}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <span className={`category-badge ${item.badge} text-[9px] mb-1 inline-block`}>{item.category}</span>
-                        <h4 className="text-sm font-bold text-card-foreground leading-snug line-clamp-2 hover:text-gold transition-colors">
-                          <Link href="/news">{item.title}</Link>
-                        </h4>
-                        <span className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-                          <Clock className="w-3 h-3" /> {item.date}
-                        </span>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            <section aria-labelledby="about-heading">
-              <div className="section-header">
-                <h2 id="about-heading" className="section-title">เกี่ยวกับหลักสูตร</h2>
-                <Link href="/about" className="text-xs font-semibold text-gold flex items-center gap-1 hover:underline">
-                  ดูทั้งหมด <ChevronRight className="w-3 h-3" />
-                </Link>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {highlights.map((item) => (
-                  <div key={item.title} className="news-card p-5 flex gap-4">
-                    <div className="w-12 h-12 bg-muted flex items-center justify-center flex-shrink-0">
-                      <item.icon className="w-6 h-6 text-gold" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-sm text-card-foreground mb-1">{item.title}</h3>
-                      <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section aria-label="Program statistics">
-              <div className="bg-navy p-6 md:p-8">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                  {[
-                    { num: "4", unit: "ปี", label: "ระยะเวลาศึกษา" },
-                    { num: "126", unit: "หน่วยกิต", label: "หน่วยกิตรวม" },
-                    { num: "96", unit: "หน่วยกิต", label: "วิชาเฉพาะ" },
-                    { num: "6", unit: "อาชีพ", label: "เส้นทางอาชีพ" },
-                  ].map((stat) => (
-                    <div key={stat.label} className="text-white">
-                      <div className="text-3xl md:text-4xl font-extrabold text-gold mb-1">
-                        {stat.num}<span className="text-lg">{stat.unit}</span>
-                      </div>
-                      <div className="text-white/60 text-xs font-medium">{stat.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            <section aria-labelledby="curriculum-heading">
-              <div className="section-header">
-                <h2 id="curriculum-heading" className="section-title">หลักสูตรการเรียน</h2>
-                <Link href="/curriculum" className="text-xs font-semibold text-gold flex items-center gap-1 hover:underline">
-                  ดูทั้งหมด <ChevronRight className="w-3 h-3" />
-                </Link>
-              </div>
-              <div className="news-card p-5">
-                <h3 className="font-bold text-card-foreground mb-3">โครงสร้างหลักสูตร (126 หน่วยกิต)</h3>
-                <div className="space-y-3">
-                  {[
-                    { label: "หมวดวิชาศึกษาทั่วไป", credits: "24 หน่วยกิต", pct: 19, color: "bg-blue-500" },
-                    { label: "หมวดวิชาเฉพาะ", credits: "96 หน่วยกิต", pct: 76, color: "bg-gold" },
-                    { label: "หมวดวิชาเลือกเสรี", credits: "6 หน่วยกิต", pct: 5, color: "bg-emerald-500" },
-                  ].map((item) => (
-                    <div key={item.label}>
-                      <div className="flex justify-between text-sm mb-1">
-                        <span className="font-medium text-card-foreground">{item.label}</span>
-                        <span className="text-muted-foreground text-xs">{item.credits}</span>
-                      </div>
-                      <div className="w-full h-2 bg-muted overflow-hidden">
-                        <div className={`h-full ${item.color} transition-all duration-500`} style={{ width: `${item.pct}%` }} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <Link href="/curriculum" className="inline-flex items-center gap-1 text-sm text-gold font-semibold mt-4 hover:underline">
-                  ดูแผนการเรียนทั้งหมด <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </section>
-
-            <section aria-labelledby="faculty-heading">
-              <div className="section-header">
-                <h2 id="faculty-heading" className="section-title">คณาจารย์</h2>
-                <Link href="/faculty" className="text-xs font-semibold text-gold flex items-center gap-1 hover:underline">
-                  ดูทั้งหมด <ChevronRight className="w-3 h-3" />
-                </Link>
-              </div>
-              <div className="news-card p-5">
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {[
-                    "ผศ.ดร.สุระสิทธิ์ ทรงม้า",
-                    "ผศ.ดร.จิราภรณ์ พงษ์โสภา",
-                    "ผศ.ดร.ณัฏฐกานต์ เกตุคุ้ม",
-                    "ผศ.อรุณศรี อื้อศรีวงศ์",
-                    "อ.ดร.อมรรัตน์ สีสุกอง",
-                    "อ.ดร.ภคพล สายหยุด",
-                  ].map((name) => (
-                    <div key={name} className="flex items-center gap-3">
-                      <div className="w-9 h-9 bg-muted flex items-center justify-center flex-shrink-0">
-                        <Users className="w-4 h-4 text-muted-foreground" />
-                      </div>
-                      <span className="text-xs font-medium text-card-foreground leading-snug">{name}</span>
-                    </div>
-                  ))}
-                </div>
-                <Link href="/faculty" className="inline-flex items-center gap-1 text-sm text-gold font-semibold mt-4 hover:underline">
-                  ดูคณาจารย์ทั้งหมด (13 ท่าน) <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </section>
-
-            <section aria-labelledby="research-heading">
-              <div className="section-header">
-                <h2 id="research-heading" className="section-title">ผลงานวิจัย</h2>
-                <Link href="/research" className="text-xs font-semibold text-gold flex items-center gap-1 hover:underline">
-                  ดูทั้งหมด <ChevronRight className="w-3 h-3" />
-                </Link>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[
-                  { title: "การประยุกต์ใช้ AI ในการวินิจฉัยโรค", area: "ปัญญาประดิษฐ์ทางการแพทย์", badge: "badge-research" },
-                  { title: "การพัฒนาชุดตรวจทางภูมิคุ้มกันวิทยา", area: "วิทยาศาสตร์การแพทย์", badge: "badge-research" },
-                  { title: "สารสนเทศสุขภาพและ Big Data", area: "สารสนเทศสุขภาพ", badge: "badge-academic" },
-                  { title: "นวัตกรรมเครื่องมือแพทย์ดิจิทัล", area: "เทคโนโลยีเครื่องมือแพทย์", badge: "badge-activity" },
-                ].map((item) => (
-                  <div key={item.title} className="news-card p-4 flex gap-3">
-                    <div className="w-10 h-10 bg-muted flex items-center justify-center flex-shrink-0">
-                      <Microscope className="w-5 h-5 text-muted-foreground" />
-                    </div>
-                    <div>
-                      <span className={`category-badge ${item.badge} text-[9px] mb-1 inline-block`}>{item.area}</span>
-                      <h4 className="text-sm font-bold text-card-foreground leading-snug">{item.title}</h4>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section aria-labelledby="admission-heading">
-              <div className="section-header">
-                <h2 id="admission-heading" className="section-title">รับสมัครนักศึกษา</h2>
-                <Link href="/admissions" className="text-xs font-semibold text-gold flex items-center gap-1 hover:underline">
-                  ดูทั้งหมด <ChevronRight className="w-3 h-3" />
-                </Link>
-              </div>
-              <div className="news-card p-5">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center">
-                    <GraduationCap className="w-5 h-5 text-gold" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm text-card-foreground">เปิดรับสมัคร ปีการศึกษา 2568</h3>
-                    <span className="text-xs text-muted-foreground">หลักสูตรวิทยาศาสตรบัณฑิต (วิทยาศาสตร์การแพทย์)</span>
-                  </div>
-                </div>
-                <ul className="space-y-2 text-sm text-card-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 bg-gold mt-1.5 flex-shrink-0" />
-                    สำเร็จการศึกษาระดับ ม.6 แผนวิทย์-คณิต หรือเทียบเท่า
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 bg-gold mt-1.5 flex-shrink-0" />
-                    GPAX ≥ 2.00
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 bg-gold mt-1.5 flex-shrink-0" />
-                    ระยะเวลาศึกษา 4 ปี / 126 หน่วยกิต
-                  </li>
-                </ul>
-                <Link href="/admissions" className="btn-gold text-xs inline-flex items-center gap-1.5 mt-4">
-                  ดูรายละเอียดการรับสมัคร <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </section>
-
-            <section aria-labelledby="qa-heading">
-              <div className="section-header">
-                <h2 id="qa-heading" className="section-title">ประกันคุณภาพ AUN-QA</h2>
-                <Link href="/quality-assurance" className="text-xs font-semibold text-gold flex items-center gap-1 hover:underline">
-                  ดูทั้งหมด <ChevronRight className="w-3 h-3" />
-                </Link>
-              </div>
-              <div className="news-card p-5">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-red-50 dark:bg-red-900/20 flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-red-accent" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm text-card-foreground">AUN-QA Version 4.0</h3>
-                    <span className="text-xs text-muted-foreground">ผลการตรวจประเมิน: Adequate as Expected</span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-4 gap-2">
-                  {[
-                    { c: "C1", score: 3 }, { c: "C2", score: 3 }, { c: "C3", score: 3 }, { c: "C4", score: 3 },
-                    { c: "C5", score: 4 }, { c: "C6", score: 3 }, { c: "C7", score: 4 }, { c: "C8", score: "N/A" },
-                  ].map((item) => (
-                    <div key={item.c} className="text-center p-2 bg-muted">
-                      <div className="text-[10px] font-bold text-muted-foreground">{item.c}</div>
-                      <div className={`text-lg font-extrabold ${typeof item.score === "number" && item.score >= 4 ? "text-gold" : "text-card-foreground"}`}>
-                        {item.score}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <Link href="/quality-assurance" className="inline-flex items-center gap-1 text-sm text-gold font-semibold mt-4 hover:underline">
-                  ดูรายละเอียดทั้งหมด <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </section>
-
+function HeroGrid() {
+  return (
+    <div className="max-w-[1200px] mx-auto px-4 py-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-1">
+        <div className="lg:col-span-2 relative overflow-hidden group cursor-pointer" style={{ minHeight: 350 }}>
+          <img src={heroItems[0].img} alt={heroItems[0].title} className="w-full h-full object-cover absolute inset-0 transition-transform duration-500 group-hover:scale-105" />
+          <div className="hero-overlay absolute inset-0"></div>
+          <div className="absolute bottom-0 left-0 right-0 p-6">
+            <span className={`category-badge ${heroItems[0].badgeClass} mb-3 inline-block`}>{heroItems[0].badge}</span>
+            <h2 className="text-white font-bold text-2xl lg:text-[28px] leading-[1.25]">{heroItems[0].title}</h2>
+            <p className="text-white/70 text-[13px] mt-2"><Clock className="w-3 h-3 inline mr-1" />{heroItems[0].date}</p>
           </div>
-
-          <aside className="space-y-6">
-            <div className="sidebar-widget">
-              <h3 className="sidebar-widget-title">อัพเดทล่าสุด</h3>
-              <ol className="space-y-3">
-                {newsItems.map((item, idx) => (
-                  <li key={item.id} className="flex gap-3 group">
-                    <span className="text-2xl font-extrabold text-muted-foreground/30 leading-none mt-0.5 select-none">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <Link href="/news" className="text-sm font-semibold text-card-foreground leading-snug group-hover:text-gold transition-colors line-clamp-2">
-                        {item.title}
-                      </Link>
-                      <span className="text-xs text-muted-foreground mt-0.5 block">{item.date}</span>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="sidebar-widget">
-              <h3 className="sidebar-widget-title">หมวดหมู่</h3>
-              <div className="space-y-2">
-                {sidebarCategories.map((cat) => (
-                  <Link key={cat.label} href={cat.href} className="flex items-center justify-between group py-1.5 border-b border-border last:border-0">
-                    <div className="flex items-center gap-2">
-                      <span className={`w-2.5 h-2.5 ${cat.color}`} />
-                      <span className="text-sm text-card-foreground group-hover:text-gold transition-colors">{cat.label}</span>
-                    </div>
-                    <span className="text-xs bg-muted text-muted-foreground px-2 py-0.5 font-semibold">{cat.count}</span>
-                  </Link>
-                ))}
+        </div>
+        <div className="flex flex-col gap-1">
+          {heroItems.slice(1).map((item, i) => (
+            <div key={i} className="relative overflow-hidden group cursor-pointer flex-1" style={{ minHeight: 170 }}>
+              <img src={item.img} alt={item.title} className="w-full h-full object-cover absolute inset-0 transition-transform duration-500 group-hover:scale-105" />
+              <div className="hero-overlay absolute inset-0"></div>
+              <div className="absolute bottom-0 left-0 right-0 p-4">
+                <span className={`category-badge ${item.badgeClass} mb-2 inline-block`}>{item.badge}</span>
+                <h3 className="text-white font-bold text-base leading-[1.3]">{item.title}</h3>
+                <p className="text-white/70 text-[13px] mt-1"><Clock className="w-3 h-3 inline mr-1" />{item.date}</p>
               </div>
             </div>
-
-            <div className="sidebar-widget">
-              <h3 className="sidebar-widget-title">ลิงก์ด่วน</h3>
-              <div className="space-y-1.5">
-                {[
-                  { icon: FileText, label: "การรับสมัคร", href: "/admissions" },
-                  { icon: BookOpen, label: "หลักสูตร", href: "/curriculum" },
-                  { icon: Calendar, label: "บริการนักศึกษา", href: "/student-services" },
-                  { icon: Users, label: "บุคลากร", href: "/faculty" },
-                  { icon: GraduationCap, label: "เอกสาร/แบบฟอร์ม", href: "/documents" },
-                ].map((link) => (
-                  <Link key={link.href} href={link.href} className="flex items-center gap-2.5 py-2 text-sm text-card-foreground hover:text-gold transition-colors border-b border-border last:border-0 group">
-                    <link.icon className="w-4 h-4 text-muted-foreground group-hover:text-gold transition-colors" />
-                    {link.label}
-                    <ChevronRight className="w-3 h-3 ml-auto text-muted-foreground group-hover:text-gold" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="sidebar-widget">
-              <h3 className="sidebar-widget-title">ข้อมูลติดต่อ</h3>
-              <ul className="space-y-3 text-sm text-card-foreground">
-                <li className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 mt-0.5 text-gold flex-shrink-0" />
-                  <span className="text-xs leading-relaxed">228-228/1-3 ถนนสิรินธร แขวงบางบำหรุ เขตบางพลัด กรุงเทพฯ 10700</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-gold flex-shrink-0" />
-                  <a href="tel:+6624239427" className="text-xs hover:text-gold transition-colors">0-2423-9427</a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-gold flex-shrink-0" />
-                  <a href="mailto:medsci@dusit.ac.th" className="text-xs hover:text-gold transition-colors">medsci@dusit.ac.th</a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="sidebar-widget">
-              <h3 className="sidebar-widget-title">Facebook</h3>
-              <FacebookFeed width={300} height={350} smallHeader />
-            </div>
-          </aside>
+          ))}
         </div>
       </div>
+    </div>
+  );
+}
 
-      <section className="bg-card border-t border-border py-10" aria-label="Call to action">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-foreground mb-3">
-            พร้อมที่จะเริ่มต้นอนาคตของคุณ?
-          </h2>
-          <p className="text-muted-foreground mb-6 max-w-xl mx-auto text-sm leading-relaxed">
-            เข้าร่วมกับเราเพื่อเรียนรู้และพัฒนาทักษะด้านวิทยาศาสตร์การแพทย์
-            บูรณาการ AI และเทคโนโลยีดิจิทัล เพื่ออาชีพที่มีคุณค่า
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/admissions" className="btn-gold inline-flex items-center gap-2">
-              สมัครเรียนเลย <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link href="/contact" className="border-2 border-foreground/20 text-foreground px-5 py-2.5 text-sm font-bold hover:border-gold hover:text-gold transition-all">
-              ติดต่อสอบถาม
-            </Link>
+function NewsGridSection() {
+  return (
+    <RevealSection className="bg-[#f8f9fa] dark:bg-[#141420] py-10">
+      <div className="max-w-[1200px] mx-auto px-4">
+        <SectionHeader title="ข่าวสารหลักสูตร" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {newsGridItems.map((item, i) => (
+            <div key={i} className="news-card cursor-pointer group">
+              <div className="relative overflow-hidden aspect-video">
+                <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-300" loading="lazy" decoding="async" />
+                <span className={`category-badge ${item.badgeClass} absolute bottom-2 left-2`}>{item.badge}</span>
+              </div>
+              <div className="p-4">
+                <h3 className="text-base font-semibold text-[#222] dark:text-[#e0e0e0] line-clamp-2 leading-[1.35] group-hover:text-[#0d6e6e] transition-colors">{item.title}</h3>
+                <p className="text-[13px] text-[#888] mt-2 flex items-center gap-2">
+                  <User className="w-3 h-3" />{item.author} · <Clock className="w-3 h-3" />{item.date}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+function FeaturedPosts() {
+  return (
+    <RevealSection className="bg-white dark:bg-[#1a1a2e] py-10">
+      <div className="max-w-[1200px] mx-auto px-4">
+        <SectionHeader title="บทความเด่น" />
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div className="lg:col-span-3 cursor-pointer group">
+            <div className="overflow-hidden rounded-md">
+              <img src={featuredMain.img} alt={featuredMain.title} className="w-full aspect-[16/10] object-cover transition-transform duration-400 group-hover:scale-105" loading="lazy" />
+            </div>
+            <span className={`category-badge ${featuredMain.badgeClass} mt-4 inline-block`}>{featuredMain.badge}</span>
+            <h3 className="text-[22px] font-bold text-[#222] dark:text-white mt-2 group-hover:text-[#0d6e6e] transition-colors">{featuredMain.title}</h3>
+            <p className="text-[13px] text-[#888] mt-2 flex items-center gap-2">
+              <User className="w-3 h-3" />{featuredMain.author} · <Clock className="w-3 h-3" />{featuredMain.date}
+            </p>
+          </div>
+          <div className="lg:col-span-2 flex flex-col gap-0">
+            {featuredSide.map((item, i) => (
+              <div key={i} className={`flex gap-3 py-4 cursor-pointer group ${i < featuredSide.length - 1 ? "border-b border-[#eee] dark:border-[#333]" : ""}`}>
+                <img src={item.img} alt={item.title} className="w-[100px] h-[70px] object-cover rounded flex-shrink-0" loading="lazy" />
+                <div>
+                  <span className={`category-badge ${item.badgeClass} text-[10px] mb-1 inline-block`}>{item.badge}</span>
+                  <h4 className="text-[15px] font-semibold text-[#222] dark:text-[#e0e0e0] line-clamp-2 group-hover:text-[#0d6e6e] transition-colors">{item.title}</h4>
+                  <p className="text-[12px] text-[#999] mt-1">{item.date}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </section>
+      </div>
+    </RevealSection>
+  );
+}
+
+function PostsListSection() {
+  return (
+    <RevealSection className="bg-[#f8f9fa] dark:bg-[#141420] py-10">
+      <div className="max-w-[1200px] mx-auto px-4">
+        <SectionHeader title="กิจกรรมนักศึกษา" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+          {activityPosts.map((item, i) => (
+            <div key={i} className="flex gap-3.5 items-center py-3 px-3 border-b border-[#f0f0f0] dark:border-[#2a2a3e] hover:bg-white dark:hover:bg-[#1e1e30] transition-colors cursor-pointer group">
+              <img src={item.img} alt={item.title} className="w-[90px] h-[65px] object-cover rounded flex-shrink-0" loading="lazy" />
+              <div>
+                <span className={`category-badge ${item.badgeClass} text-[10px] mb-1 inline-block`}>{item.badge}</span>
+                <h4 className="text-[15px] font-semibold text-[#222] dark:text-[#e0e0e0] line-clamp-2 group-hover:text-[#0d6e6e] transition-colors">{item.title}</h4>
+                <p className="text-[12px] text-[#999] mt-1"><Clock className="w-3 h-3 inline mr-1" />{item.date}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+function Posts3ColSlider() {
+  const [offset, setOffset] = useState(0);
+  const max = Math.max(0, researchPosts.length - 3);
+  return (
+    <RevealSection className="bg-white dark:bg-[#1a1a2e] py-10">
+      <div className="max-w-[1200px] mx-auto px-4">
+        <SectionHeader title="ผลงานวิจัย" slider onPrev={() => setOffset(o => Math.max(0, o - 1))} onNext={() => setOffset(o => Math.min(max, o + 1))} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {researchPosts.slice(offset, offset + 3).map((item, i) => (
+            <div key={i} className="news-card cursor-pointer group">
+              <div className="relative overflow-hidden aspect-video">
+                <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-300" loading="lazy" />
+                <span className={`category-badge ${item.badgeClass} absolute bottom-2 left-2`}>{item.badge}</span>
+              </div>
+              <div className="p-4">
+                <h3 className="text-base font-semibold text-[#222] dark:text-[#e0e0e0] line-clamp-2 group-hover:text-[#0d6e6e] transition-colors">{item.title}</h3>
+                <p className="text-[13px] text-[#888] mt-2"><User className="w-3 h-3 inline mr-1" />{item.author} · <Clock className="w-3 h-3 inline mr-1" />{item.date}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+function LatestNewsSection() {
+  return (
+    <RevealSection className="bg-[#f8f9fa] dark:bg-[#141420] py-10">
+      <div className="max-w-[1200px] mx-auto px-4">
+        <SectionHeader title="บทความล่าสุด" />
+        <div className="space-y-0">
+          {latestArticles.map((item, i) => (
+            <div key={i} className={`flex flex-col md:flex-row gap-6 cursor-pointer group ${i < latestArticles.length - 1 ? "border-b border-[#eee] dark:border-[#2a2a3e] pb-6 mb-6" : ""}`}>
+              <img src={item.img} alt={item.title} className="w-full md:w-[300px] h-[200px] object-cover rounded-md flex-shrink-0" loading="lazy" />
+              <div className="flex-1">
+                <div className="flex gap-1.5 mb-2">
+                  {item.badges.map((b, bi) => (
+                    <span key={bi} className={`category-badge ${item.badgeClasses[bi]}`}>{b}</span>
+                  ))}
+                </div>
+                <h3 className="text-xl font-bold text-[#1a1a2e] dark:text-white leading-[1.3] group-hover:text-[#0d6e6e] transition-colors">{item.title}</h3>
+                <p className="text-[13px] text-[#888] mt-2 flex items-center gap-2">
+                  <User className="w-3 h-3" />{item.author} · <Clock className="w-3 h-3" />{item.date}
+                </p>
+                <p className="text-[15px] text-[#555] dark:text-[#999] leading-[1.6] mt-2 line-clamp-2">{item.excerpt}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+function ProfessorSpotlight() {
+  return (
+    <RevealSection className="bg-white dark:bg-[#1a1a2e] py-10">
+      <div className="max-w-[1200px] mx-auto px-4">
+        <div className="bg-[#f5f7fa] dark:bg-[#1e1e30] rounded-lg p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+          <img
+            src="https://picsum.photos/seed/professor/200/200"
+            alt="ผศ.ดร.สุระศักดิ์ แก้วเจริญ"
+            className="w-[120px] h-[120px] rounded-full object-cover flex-shrink-0 border-4 border-[#0d6e6e] shadow-lg"
+            loading="lazy"
+          />
+          <div className="flex-1">
+            <h3 className="text-2xl font-bold text-[#1a1a2e] dark:text-white">ผศ.ดร.สุระศักดิ์ แก้วเจริญ</h3>
+            <p className="text-sm text-[#0d6e6e] font-semibold uppercase mt-1">ประธานหลักสูตร</p>
+            <p className="text-[15px] text-[#555] dark:text-[#999] leading-[1.6] mt-3">
+              หลักสูตรวิทยาศาสตร์การแพทย์ มหาวิทยาลัยสวนดุสิต มุ่งผลิตบัณฑิตที่มีความรู้ความสามารถด้านวิทยาศาสตร์การแพทย์ พร้อมทักษะการวิจัยและการประยุกต์ใช้เทคโนโลยีสมัยใหม่ เพื่อตอบสนองความต้องการของวงการสาธารณสุขไทย
+            </p>
+            <div className="flex items-center gap-2.5 mt-4 justify-center md:justify-start">
+              {[
+                { icon: <Facebook className="w-4 h-4" />, label: "Facebook" },
+                { icon: <LineSvg className="w-4 h-4" />, label: "Line" },
+                { icon: <Mail className="w-4 h-4" />, label: "Email" },
+                { icon: <Globe className="w-4 h-4" />, label: "Website" },
+              ].map((s, i) => (
+                <a key={i} href="#" className="w-9 h-9 rounded-full border border-[#ddd] dark:border-[#444] flex items-center justify-center text-[#888] hover:text-white hover:bg-[#0d6e6e] hover:border-[#0d6e6e] transition-all" aria-label={s.label}>{s.icon}</a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+function PostsCarousel() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scroll = (dir: number) => {
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 300, behavior: "smooth" });
+  };
+  const carouselItems = [...newsGridItems, ...heroItems.map(h => ({ ...h, author: "MedSci" }))];
+  return (
+    <RevealSection className="bg-[#f8f9fa] dark:bg-[#141420] py-10">
+      <div className="max-w-[1200px] mx-auto px-4">
+        <SectionHeader title="ข่าวเพิ่มเติม" slider onPrev={() => scroll(-1)} onNext={() => scroll(1)} />
+        <div ref={scrollRef} className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2" style={{ scrollbarWidth: "none" }}>
+          {carouselItems.map((item, i) => (
+            <div key={i} className="flex-shrink-0 w-[280px] h-[320px] relative overflow-hidden rounded-md cursor-pointer group snap-start">
+              <img src={item.img} alt={item.title} className="w-full h-full object-cover absolute inset-0 transition-transform duration-400 group-hover:scale-105" loading="lazy" />
+              <div className="hero-overlay absolute inset-0"></div>
+              <div className="absolute bottom-0 left-0 right-0 p-4">
+                <span className={`category-badge ${item.badgeClass} mb-2 inline-block`}>{item.badge}</span>
+                <h3 className="text-white font-semibold text-[15px] leading-[1.3] line-clamp-2">{item.title}</h3>
+                <p className="text-white/70 text-[12px] mt-1"><Clock className="w-3 h-3 inline mr-1" />{item.date}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+function TabbedPosts() {
+  const [tab, setTab] = useState<"trending" | "popular" | "latest">("trending");
+  const tabs = [
+    { key: "trending" as const, label: "🔥 กำลังมาแรง" },
+    { key: "popular" as const, label: "⭐ ยอดนิยม" },
+    { key: "latest" as const, label: "🕐 ล่าสุด" },
+  ];
+  return (
+    <RevealSection className="bg-white dark:bg-[#1a1a2e] py-10">
+      <div className="max-w-[1200px] mx-auto px-4">
+        <div className="flex border-b border-[#eee] dark:border-[#333] mb-6">
+          {tabs.map((t) => (
+            <button
+              key={t.key}
+              onClick={() => setTab(t.key)}
+              className={`px-5 py-3 text-[15px] font-medium transition-colors ${
+                tab === t.key ? "text-[#0d6e6e] border-b-[3px] border-[#0d6e6e] font-bold" : "text-[#666] hover:text-[#0d6e6e]"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0" style={{ animation: "fade-in 0.3s ease" }}>
+          {tabbedData[tab].map((item, i) => (
+            <div key={`${tab}-${i}`} className="flex gap-3 items-center py-3 px-3 border-b border-[#f0f0f0] dark:border-[#2a2a3e] hover:bg-[#fafafa] dark:hover:bg-[#222] transition-colors cursor-pointer group">
+              <img src={item.img} alt={item.title} className="w-[80px] h-[60px] object-cover rounded flex-shrink-0" loading="lazy" />
+              <div>
+                <span className={`category-badge ${item.badgeClass} text-[10px] mb-1 inline-block`}>{item.badge}</span>
+                <h4 className="text-[14px] font-semibold text-[#222] dark:text-[#e0e0e0] line-clamp-2 group-hover:text-[#0d6e6e] transition-colors">{item.title}</h4>
+                <p className="text-[12px] text-[#999] mt-0.5">{item.date}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+function YouMissed() {
+  return (
+    <RevealSection className="bg-[#f8f9fa] dark:bg-[#141420] py-10">
+      <div className="max-w-[1200px] mx-auto px-4">
+        <SectionHeader title="บทความที่คุณอาจพลาด" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {youMissedItems.map((item, i) => (
+            <div key={i} className="relative overflow-hidden rounded-md cursor-pointer group aspect-[4/3]">
+              <img src={item.img} alt={item.title} className="w-full h-full object-cover absolute inset-0 transition-transform duration-400 group-hover:scale-105" loading="lazy" />
+              <div className="hero-overlay absolute inset-0"></div>
+              <span className={`category-badge ${item.badgeClass} absolute top-3 left-3`}>{item.badge}</span>
+              <div className="absolute bottom-0 left-0 right-0 p-4">
+                <h3 className="text-white font-semibold text-[15px] leading-[1.3]">{item.title}</h3>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </RevealSection>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <>
+      <BreakingNewsTicker />
+      <HeroGrid />
+      <NewsGridSection />
+      <FeaturedPosts />
+      <PostsListSection />
+      <Posts3ColSlider />
+      <LatestNewsSection />
+      <ProfessorSpotlight />
+      <PostsCarousel />
+      <TabbedPosts />
+      <YouMissed />
     </>
   );
 }

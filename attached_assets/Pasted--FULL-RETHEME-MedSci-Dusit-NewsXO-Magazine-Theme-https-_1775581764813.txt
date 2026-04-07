@@ -1,0 +1,612 @@
+# 🔄 FULL RETHEME: MedSci Dusit → สไตล์ NewsXO Magazine
+
+> **อ้างอิง Theme ต้นแบบ**: https://demos.themeansar.com/newsxo/lite/
+> **เป้าหมาย**: ปรับ MedSci Dusit ให้เป็นเว็บแบบ News/Magazine Portal เหมือน NewsXO โดยปรับเนื้อหาให้เหมาะกับหลักสูตรวิทยาศาสตร์การแพทย์ มหาวิทยาลัยสวนดุสิต
+
+---
+
+## ⚠️ BUG FIX ก่อนเริ่ม RETHEME
+
+**แก้ไข useScrollReveal.ts ก่อน** — มี error: "Should have a queue. You are likely calling Hooks conditionally" ที่ useScrollReveal.ts:12:37
+
+**วิธีแก้**: ย้าย `useEffect` และ `useRef` ออกมาอยู่ top-level ของ hook function เสมอ ห้ามอยู่ใน if/else/loop ตาม React Rules of Hooks ถ้า hook นี้ใช้ conditional logic ให้ย้าย condition ไปไว้ข้างใน useEffect แทน
+
+```typescript
+// ❌ ผิด
+export function useScrollReveal(enabled: boolean) {
+  if (!enabled) return;  // <-- hook ถูกเรียกแบบ conditional
+  const ref = useRef(null);
+  useEffect(() => { ... }, []);
+  return ref;
+}
+
+// ✅ ถูก
+export function useScrollReveal(enabled: boolean) {
+  const ref = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!enabled || !ref.current) return;
+    // ... scroll reveal logic
+  }, [enabled]);
+  return ref;
+}
+```
+
+---
+
+## 📐 LAYOUT ARCHITECTURE (จากบนลงล่าง)
+
+### ━━━ LAYER 1: TOP BAR ━━━
+
+สร้าง component `<TopBar />` แถบแนวนอนบนสุดของเว็บ
+
+**Visual Spec:**
+- พื้นหลัง: สีเข้ม `#1a1a2e` (dark navy)
+- ความสูง: 40px
+- padding: 0 20px
+- display: flex, justify-content: space-between, align-items: center
+
+**ด้านซ้าย:**
+- ไอคอนปฏิทิน + ข้อความวันที่ภาษาไทย (แสดง realtime)
+- Format: "8 เมษายน 2569, อังคาร"
+- สี: `#b0b0c0` (เทาอ่อนอมฟ้า)
+- font-size: 13px
+
+**ด้านขวา:**
+- Social icons เรียงแนวนอน: Facebook, Line, YouTube, Instagram, TikTok
+- ใช้ Lucide icons หรือ SVG inline
+- สีไอคอน: `#b0b0c0` → hover เป็นสีขาว `#ffffff`
+- ขนาดไอคอน: 16px, gap: 12px
+- cursor: pointer, transition: color 0.2s
+
+**Responsive:**
+- Mobile (<768px): ซ่อน TopBar ทั้งหมด (display: none)
+
+---
+
+### ━━━ LAYER 2: HEADER / LOGO AREA ━━━
+
+สร้าง component `<HeaderLogo />`
+
+**Visual Spec:**
+- พื้นหลัง: สีขาว `#ffffff`
+- padding: 20px 0
+- display: flex, justify-content: center, align-items: center, gap: 16px
+
+**เนื้อหา:**
+- โลโก้หลักสูตร MedSci Dusit (ใช้โลโก้เดิมที่มีอยู่ในโปรเจกต์)
+- ขนาดโลโก้: height 70px (desktop), 50px (mobile)
+- ข้างโลโก้: ชื่อหลักสูตร 2 บรรทัด
+  - บรรทัด 1: "หลักสูตรวิทยาศาสตรบัณฑิต" font-size: 14px, color: `#666`
+  - บรรทัด 2: "สาขาวิชาวิทยาศาสตร์การแพทย์" font-size: 20px, font-weight: 700, color: `#1a1a2e`
+- border-bottom: 1px solid `#eee`
+
+---
+
+### ━━━ LAYER 3: NAVIGATION BAR ━━━
+
+สร้าง component `<Navbar />` (sticky)
+
+**Visual Spec:**
+- พื้นหลัง: `#0d6e6e` (teal เข้ม) — ใช้สีหลักเดิมของหลักสูตร ถ้ามีสีหลักอยู่แล้วให้ใช้สีนั้น
+- ความสูง: 50px
+- position: sticky, top: 0, z-index: 1000
+- box-shadow: `0 2px 8px rgba(0,0,0,0.15)` เมื่อ scroll
+
+**ด้านซ้าย: Hamburger icon (☰)**
+- แสดงเฉพาะ mobile (<1024px)
+- ขนาด 24px, สีขาว
+- คลิกแล้วเปิด slide-in sidebar จากซ้าย
+
+**ตรงกลาง: เมนูแนวนอน (ซ่อนบน mobile)**
+- เมนูหลัก:
+  1. **หน้าแรก** (active state: border-bottom 3px สีขาว)
+  2. **เกี่ยวกับ** → dropdown: ประวัติหลักสูตร, วิสัยทัศน์, โครงสร้างหลักสูตร
+  3. **หลักสูตร** → dropdown: แผนการเรียน, รายวิชา, คุณสมบัติผู้สมัคร
+  4. **ข่าวสาร**
+  5. **กิจกรรม**
+  6. **บุคลากร**
+  7. **ติดต่อเรา**
+- สี text: สีขาว `#ffffff`
+- font-size: 15px, font-weight: 500
+- letter-spacing: 0.3px
+- hover: background สีขาว opacity 0.1 (`rgba(255,255,255,0.1)`)
+- padding แต่ละเมนู: 0 18px
+- line-height: 50px (ให้สูงเท่า navbar)
+
+**Dropdown Submenu:**
+- พื้นหลัง: สีขาว `#fff`
+- box-shadow: `0 4px 16px rgba(0,0,0,0.12)`
+- border-radius: 0 0 6px 6px
+- padding: 8px 0
+- แต่ละ item: padding 10px 20px, color `#333`, hover bg `#f5f5f5`
+- font-size: 14px
+- Animation: slideDown 0.2s ease
+
+**ด้านขวา:**
+- ปุ่ม Search (ไอคอนแว่นขยาย) สีขาว 20px
+- ปุ่ม "สมัครเรียน" สี background `#e74c3c` (แดง), สีขาว, border-radius 4px, padding 8px 20px, font-weight: 600, font-size: 14px, hover: `#c0392b`
+
+**Mobile Sidebar (slide-in):**
+- width: 280px, พื้นหลัง `#1a1a2e`
+- เมนูเรียงแนวตั้ง, สีขาว, padding 16px 20px แต่ละรายการ
+- border-bottom 1px `rgba(255,255,255,0.1)` แต่ละรายการ
+- ปุ่มปิด (X) มุมขวาบน
+- Overlay backdrop สีดำ opacity 0.5
+
+---
+
+### ━━━ LAYER 4: BREAKING NEWS TICKER ━━━
+
+สร้าง component `<BreakingNewsTicker />`
+
+**Visual Spec:**
+- พื้นหลัง: สีขาว `#fff` + border-bottom 1px `#eee`
+- ความสูง: 45px
+- display: flex, align-items: center
+- overflow: hidden
+
+**ด้านซ้าย: Badge "ข่าวล่าสุด"**
+- พื้นหลัง: `#e74c3c` (แดง)
+- สีขาว, font-weight: 700, font-size: 12px, text-transform: uppercase
+- padding: 6px 16px
+- ไม่มี border-radius (เหลี่ยม)
+- มี animation pulse เล็กน้อย (สีกะพริบ)
+
+**ด้านขวา: Ticker ข้อความวิ่ง**
+- ใช้ CSS animation `marquee` หรือ JS ticker
+- แสดง 5-7 หัวข้อข่าว คั่นด้วย " ● " (bullet)
+- color: `#333`, font-size: 14px
+- animation-duration: 25s, linear, infinite
+- hover: pause animation
+- ข้อมูลตัวอย่าง:
+  - "เปิดรับสมัครนักศึกษาใหม่ ปีการศึกษา 2569"
+  - "พิธีรับเสื้อกาวน์นักศึกษาวิทยาศาสตร์การแพทย์ รุ่นที่ 5"
+  - "ผลงานวิจัยนักศึกษาได้รับรางวัลระดับชาติ"
+  - "กิจกรรม Open House เยี่ยมชมห้องปฏิบัติการ"
+  - "อาจารย์หลักสูตร MedSci ได้รับทุนวิจัยจาก วช."
+
+**ปุ่ม prev/next ด้านขวาสุด:**
+- ลูกศร ◀ ▶ สีเทา, hover สี primary
+- ขนาด 30x30px, border 1px `#ddd`, border-radius 50%
+
+---
+
+### ━━━ LAYER 5: HERO GRID SECTION ━━━
+
+สร้าง component `<HeroGrid />`
+
+**Layout (Desktop):**
+```
+┌────────────────────────────┬───────────────┐
+│                            │  ข่าวเล็ก 1    │
+│    ข่าวเด่น (ใหญ่)         │  (ภาพ+overlay) │
+│    (ภาพพื้นหลัง full)      ├───────────────┤
+│    + gradient overlay      │  ข่าวเล็ก 2    │
+│    + category + title      │  (ภาพ+overlay) │
+│                            │               │
+└────────────────────────────┴───────────────┘
+     (66.66% width)             (33.33% width)
+```
+
+- ใช้ CSS Grid: `grid-template-columns: 2fr 1fr`
+- gap: 4px
+- ความสูง: 480px (desktop), 350px (tablet), auto (mobile stack)
+
+**แต่ละ Card ใน Hero:**
+- position: relative, overflow: hidden
+- ภาพ: background-size: cover, background-position: center
+- Gradient overlay: `linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, transparent 100%)`
+- เนื้อหาอยู่ด้านล่าง (position: absolute, bottom: 0, padding: 24px)
+- Category badge: display: inline-block, background สีตามหมวด, สีขาว, font-size: 11px, font-weight: 700, text-transform: uppercase, padding: 4px 10px, border-radius: 3px, margin-bottom: 10px
+- หัวข้อ: สีขาว, font-weight: 700
+  - Card ใหญ่: font-size: 28px, line-height: 1.25
+  - Card เล็ก: font-size: 16px, line-height: 1.3
+- Author + Date: สี `rgba(255,255,255,0.7)`, font-size: 13px, margin-top: 8px
+- Hover: ภาพ scale(1.05) transition 0.4s
+
+**ข้อมูลตัวอย่าง Hero:**
+- **ข่าวใหญ่**: "พิธีรับเสื้อกาวน์นักศึกษาวิทยาศาสตร์การแพทย์ รุ่นที่ 5 ประจำปีการศึกษา 2568" — badge "กิจกรรม"
+- **ข่าวเล็ก 1**: "เปิดรับสมัครนักศึกษาใหม่ หลักสูตร วท.บ. วิทยาศาสตร์การแพทย์ TCAS 2569" — badge "ประกาศ"
+- **ข่าวเล็ก 2**: "ผลงานวิจัย Molecular Docking ของนักศึกษา MedSci คว้ารางวัลระดับชาติ" — badge "วิจัย"
+
+**Placeholder ภาพ:** ใช้ picsum.photos สำหรับ placeholder เช่น https://picsum.photos/seed/medsci1/800/500, https://picsum.photos/seed/medsci2/400/250, https://picsum.photos/seed/medsci3/400/250
+
+**Responsive:**
+- Tablet: 1 คอลัมน์, แต่ละ card สูง 250px
+- Mobile: 1 คอลัมน์, แต่ละ card สูง 200px
+
+---
+
+### ━━━ LAYER 6: NEWS GRID 4 COLUMNS ━━━
+
+สร้าง component `<NewsGrid />`
+
+**Section Header:**
+- หัวข้อ "ข่าวสารหลักสูตร"
+- สไตล์ magazine: font-size 22px, font-weight 700, color `#1a1a2e`
+- border-bottom 3px solid สี primary (teal)
+- padding-bottom 12px, margin-bottom 24px
+- มี accent bar สั้น (ขีดสีแดง `#e74c3c` ยาว 50px, หนา 3px) อยู่ใต้ข้อความก่อนถึงเส้นหลัก
+
+**Grid:**
+- display: grid, grid-template-columns: repeat(4, 1fr), gap: 20px
+- Tablet: 2 คอลัมน์, Mobile: 1 คอลัมน์
+
+**แต่ละ Card:**
+```
+┌─────────────────────┐
+│     [ภาพ 16:9]      │ ← overflow: hidden, border-radius: 6px 6px 0 0
+│  [Badge หมวดหมู่]    │ ← position absolute บนภาพ มุมซ้ายล่าง
+├─────────────────────┤
+│ หัวข้อข่าว (bold)    │ ← font-size: 16px, font-weight: 600, color: #222
+│ 👤 ผู้เขียน · 📅 วันที่│ ← font-size: 13px, color: #888
+└─────────────────────┘
+```
+- background: `#fff`
+- border-radius: 6px
+- box-shadow: `0 2px 8px rgba(0,0,0,0.06)`
+- hover: box-shadow เพิ่มเป็น `0 6px 20px rgba(0,0,0,0.12)`, ภาพ scale(1.05) transition 0.3s
+- padding ส่วนข้อความ: 16px
+- หัวข้อ: line-height 1.35, max 2 lines (line-clamp: 2)
+- cursor: pointer
+
+**ข้อมูลตัวอย่าง 4 cards:**
+1. "กิจกรรม Open House เยี่ยมชมห้องปฏิบัติการวิทยาศาสตร์การแพทย์" — badge "กิจกรรม" (เขียว)
+2. "อาจารย์หลักสูตรได้รับทุนวิจัยจากสำนักงานการวิจัยแห่งชาติ (วช.)" — badge "วิจัย" (ม่วง)
+3. "นักศึกษา MedSci คว้ารางวัลนำเสนอผลงานในการประชุมวิชาการ" — badge "นักศึกษา" (ชมพู)
+4. "ประกาศตารางสอบกลางภาคเรียนที่ 2/2568" — badge "ประกาศ" (แดง)
+
+---
+
+### ━━━ LAYER 7: FEATURED POSTS ━━━
+
+สร้าง component `<FeaturedPosts />`
+
+**Section Header:** "บทความเด่น" (สไตล์เดียวกับ Layer 6)
+
+**Layout:**
+```
+┌──────────────────────┬──────────────────┐
+│                      │ [thumb] หัวข้อ 1  │
+│   บทความเด่น (ใหญ่)   │     วันที่       │
+│   [ภาพ + badge       │──────────────────│
+│    + หัวข้อ           │ [thumb] หัวข้อ 2  │
+│    + author + date   │     วันที่       │
+│    + comment count]  │──────────────────│
+│                      │ [thumb] หัวข้อ 3  │
+│                      │     วันที่       │
+└──────────────────────┴──────────────────┘
+       (60% width)          (40% width)
+```
+
+**Card ใหญ่ด้านซ้าย:**
+- ภาพ width 100%, aspect-ratio 16:10
+- Category badge ซ้อนบนภาพ
+- หัวข้อ: font-size 22px, font-weight 700, color `#222`, margin-top 14px
+- Author avatar (วงกลม 32px) + ชื่อ + วันที่ + "0 Comments"
+- font-size: 13px, color: `#888`
+
+**List ด้านขวา (3 items):**
+- แต่ละ item: display flex, gap 12px
+- Thumbnail: 100px x 70px, border-radius 4px, object-fit cover
+- Category badge เล็ก (font-size 10px)
+- หัวข้อ: font-size 15px, font-weight 600, color `#222`, line-clamp 2
+- วันที่: font-size 12px, color `#999`
+- border-bottom 1px `#eee` แต่ละ item (ยกเว้นตัวสุดท้าย)
+- padding: 14px 0
+
+---
+
+### ━━━ LAYER 8: POSTS LIST ━━━
+
+สร้าง component `<PostsList />`
+
+**Section Header:** "กิจกรรมนักศึกษา"
+
+**Layout:** รายการเรียงแนวตั้ง 6 items
+
+**แต่ละ Item:**
+```
+┌──────┬────────────────────────────────┐
+│[thumb│ [Badge หมวด]                   │
+│ 90x  │ หัวข้อข่าว (bold, line-clamp:2)│
+│ 65px]│ 📅 Dec 17, 2024               │
+└──────┴────────────────────────────────┘
+```
+- display: flex, gap: 14px, align-items: center
+- padding: 12px 0
+- border-bottom: 1px solid `#f0f0f0`
+- hover: background `#fafafa`
+- หัวข้อ: font-size 15px, font-weight 600, color `#222`
+- วันที่: font-size 12px, color `#999`
+
+---
+
+### ━━━ LAYER 9: POSTS 3-COLUMN SLIDER ━━━
+
+สร้าง component `<Posts3ColSlider />`
+
+**Section Header:** "ผลงานวิจัย"
+
+**Layout:**
+- Container: position relative
+- แสดง 3 cards เรียงแนวนอน (gap: 20px)
+- ปุ่ม prev/next อยู่มุมขวาบนของ section header
+  - วงกลม 36px, border 1px `#ddd`, สีเทา → hover สี primary
+  - ไอคอนลูกศร ← →
+- ใช้ CSS scroll-snap หรือ JS carousel
+
+**แต่ละ Card:**
+- เหมือน Layer 6 cards (ภาพ + badge + หัวข้อ + author + date)
+- Tablet: 2 cards, Mobile: 1 card
+
+---
+
+### ━━━ LAYER 10: LATEST NEWS (DETAIL) ━━━
+
+สร้าง component `<LatestNews />`
+
+**Section Header:** "บทความล่าสุด"
+
+**Layout:** รายการ 5 items เรียงแนวตั้ง
+
+**แต่ละ Item:**
+```
+┌──────────────┬────────────────────────────────────┐
+│              │ [Badge หมวด] [Badge หมวด 2]         │
+│   [ภาพ       │ หัวข้อข่าว (ขนาดใหญ่, bold)         │
+│   300x200px] │ 👤 ผู้เขียน  📅 วันที่               │
+│              │ เนื้อหาย่อ 2 บรรทัด...              │
+└──────────────┴────────────────────────────────────┘
+```
+- display: flex, gap: 24px
+- ภาพ: width 300px (fixed), height 200px, border-radius 6px, object-fit cover, flex-shrink 0
+- หัวข้อ: font-size 20px, font-weight 700, color `#1a1a2e`, line-height 1.3
+- Category badges: เรียงแนวนอน, gap 6px
+- Author + Date: font-size 13px, color `#888`, margin 8px 0
+- เนื้อหาย่อ: font-size 15px, color `#555`, line-height 1.6, line-clamp 2
+- border-bottom: 1px solid `#eee`, padding-bottom: 24px, margin-bottom: 24px
+- hover: หัวข้อเปลี่ยนสีเป็น primary color
+
+**Responsive:**
+- Mobile: stack แนวตั้ง (ภาพ full width ด้านบน, ข้อความด้านล่าง)
+
+---
+
+### ━━━ LAYER 11: PROFESSOR SPOTLIGHT ━━━
+
+สร้าง component `<ProfessorSpotlight />`
+
+**Layout:**
+- พื้นหลัง: `#f5f7fa` (เทาฟ้าอ่อน)
+- padding: 40px
+- border-radius: 8px
+- display: flex, align-items: center, gap: 24px
+- text-align center สำหรับ mobile
+
+**เนื้อหา:**
+- Avatar: 120px วงกลม, border 4px solid สี primary, box-shadow
+- ชื่อ: "ผศ.ดร.สุระศักดิ์ แก้วเจริญ" font-size 24px, font-weight 700
+- ตำแหน่ง: "ประธานหลักสูตร" font-size 14px, color primary, text-transform uppercase
+- คำอธิบาย: "หลักสูตรวิทยาศาสตร์การแพทย์ มหาวิทยาลัยสวนดุสิต มุ่งผลิตบัณฑิตที่มีความรู้ความสามารถด้านวิทยาศาสตร์การแพทย์..." font-size 15px, color `#555`, line-height 1.6
+- **Follow me:** Social icons (Facebook, Line, Email, Website)
+  - วงกลม 36px, border 1px `#ddd`, สีเทา → hover สี primary + พื้นหลัง primary + สีขาว
+  - gap: 10px
+
+---
+
+### ━━━ LAYER 12: POSTS CAROUSEL ━━━
+
+สร้าง component `<PostsCarousel />`
+
+**Section Header:** "ข่าวเพิ่มเติม"
+
+**Layout:**
+- แสดง 4-5 cards แบบ carousel เลื่อนซ้าย-ขวา
+- ปุ่ม prev/next
+- Auto-play ทุก 5 วินาที, pause on hover
+
+**แต่ละ Card:**
+- เหมือน Layer 6 cards แต่มี overlay + text บนภาพ (เหมือน Hero style)
+- ขนาด card: width ~280px, height 320px
+- Category badge + หัวข้อ + author + date ซ้อนบนภาพ (ด้านล่าง)
+
+---
+
+### ━━━ LAYER 13: TABBED POSTS ━━━
+
+สร้าง component `<TabbedPosts />`
+
+**Layout:**
+- 3 แท็บ: "🔥 กำลังมาแรง" | "⭐ ยอดนิยม" | "🕐 ล่าสุด"
+- แท็บ active: สี primary, border-bottom 3px primary, font-weight 700
+- แท็บ inactive: สี `#666`, hover สี primary
+- font-size: 15px, padding: 12px 20px
+
+**เนื้อหาแต่ละแท็บ:**
+- 4 items เรียงแนวตั้ง
+- แต่ละ item: thumbnail 80x60px + category badge + หัวข้อ + วันที่
+- เหมือน Layer 8 (PostsList) แต่ขนาดเล็กกว่า
+- Tab switching ใช้ state, ไม่ต้อง fetch ใหม่
+- Animation: fade transition 0.3s เมื่อสลับแท็บ
+
+---
+
+### ━━━ LAYER 14: "คุณอาจพลาด" (YOU MISSED) ━━━
+
+สร้าง component `<YouMissed />`
+
+**Section Header:** "บทความที่คุณอาจพลาด"
+
+**Layout:**
+- display: grid, grid-template-columns: repeat(4, 1fr), gap: 20px
+- Tablet: 2 คอลัมน์, Mobile: 1 คอลัมน์
+
+**แต่ละ Card:**
+- position: relative
+- ภาพ: width 100%, aspect-ratio 4:3, border-radius 6px, overflow hidden
+- Category badge ซ้อนบนภาพ (มุมซ้ายบน)
+- หัวข้อ: สีขาว, ซ้อนบนภาพ ด้านล่าง, font-size 15px, font-weight 600
+- Gradient overlay: เหมือน Hero
+- Hover: ภาพ scale(1.05)
+
+---
+
+### ━━━ LAYER 15: FOOTER ━━━
+
+สร้าง component `<Footer />`
+
+**Footer หลัก:**
+- พื้นหลัง: `#1a1a2e`
+- padding: 48px 0 24px
+- display: grid, grid-template-columns: repeat(4, 1fr), gap: 30px
+- Mobile: 1 คอลัมน์ stack
+
+**คอลัมน์ 1: เกี่ยวกับเรา**
+- โลโก้ (ขนาดเล็ก height 50px)
+- ข้อความ 3-4 บรรทัด: "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์การแพทย์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยสวนดุสิต มุ่งผลิตบัณฑิตที่มีคุณภาพ..."
+- font-size: 14px, color: `#a0a0b8`, line-height 1.7
+
+**คอลัมน์ 2: ลิงก์สำคัญ**
+- หัวข้อ: "Quick Links" สีขาว, font-size 18px, font-weight 700, margin-bottom 16px, มี accent bar ใต้หัวข้อ (30px width, 3px, สี primary)
+- รายการ (ul, li): สมัครเรียน, หลักสูตร, กิจกรรม, ผลงานวิจัย, ติดต่อเรา, คำถามที่พบบ่อย
+- font-size: 14px, color: `#a0a0b8`, hover สีขาว
+- แต่ละ li: padding 6px 0, มี "›" ด้านหน้า
+
+**คอลัมน์ 3: ข่าวล่าสุด**
+- หัวข้อ: "ข่าวล่าสุด"
+- 3 items: thumbnail 70x50px + หัวข้อ (font-size 13px, สีขาว, line-clamp 2) + วันที่ (font-size 11px, color `#888`)
+- gap: 12px แต่ละ item
+
+**คอลัมน์ 4: ติดต่อเรา**
+- หัวข้อ: "ติดต่อเรา"
+- 📍 ที่อยู่: "228/2-3 ถ.สิรินธร แขวงบางบำหรุ เขตบางพลัด กรุงเทพฯ 10700"
+- 📞 โทรศัพท์: "02-423-9401"
+- ✉️ อีเมล: "medsci@dusit.ac.th"
+- font-size: 14px, color: `#a0a0b8`
+
+**Bottom Bar:**
+- พื้นหลัง: `#12121f` (เข้มกว่า footer)
+- padding: 16px 0
+- display: flex, justify-content: space-between (stack บน mobile)
+- ด้านซ้าย: "© 2569 หลักสูตรวิทยาศาสตร์การแพทย์ มหาวิทยาลัยสวนดุสิต"
+- ตรงกลาง: Social icons (เหมือน TopBar)
+- ด้านขวา: "Powered by MedSci Dusit"
+- font-size: 13px, color: `#666`
+
+---
+
+### ━━━ LAYER 16: BACK TO TOP BUTTON ━━━
+
+- position: fixed, bottom: 24px, right: 24px
+- width: 44px, height: 44px, border-radius: 50%
+- background: สี primary, สีขาว, ไอคอนลูกศรขึ้น ↑
+- box-shadow: `0 4px 12px rgba(0,0,0,0.2)`
+- opacity: 0 → แสดงเมื่อ scroll > 300px (transition 0.3s)
+- hover: background เข้มขึ้น
+- onClick: smooth scroll to top
+
+---
+
+## 🎨 CATEGORY BADGE COLOR SYSTEM
+
+สร้าง utility CSS classes สำหรับ badge สี:
+
+```css
+.badge-news       { background: #3498db; }  /* ข่าวหลักสูตร - น้ำเงิน */
+.badge-activity   { background: #27ae60; }  /* กิจกรรม - เขียว */
+.badge-research   { background: #8e44ad; }  /* วิจัย - ม่วง */
+.badge-announce   { background: #e74c3c; }  /* ประกาศ - แดง */
+.badge-article    { background: #f39c12; }  /* บทความ - ส้ม */
+.badge-student    { background: #e91e8c; }  /* นักศึกษา - ชมพู */
+.badge-education  { background: #0d6e6e; }  /* การเรียนการสอน - teal */
+```
+
+ทุก badge: สีขาว, font-size 11px, font-weight 700, text-transform uppercase, padding 4px 10px, border-radius 3px, display inline-block
+
+---
+
+## 🔤 TYPOGRAPHY
+
+**Google Fonts:** ใช้ IBM Plex Sans Thai + IBM Plex Sans (fallback) หรือ Noto Sans Thai
+```html
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+```
+
+**font-family:**
+```css
+body {
+  font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+```
+
+---
+
+## 📱 RESPONSIVE BREAKPOINTS
+
+```css
+/* Mobile First */
+@media (min-width: 576px)  { /* Small tablets */ }
+@media (min-width: 768px)  { /* Tablets */ }
+@media (min-width: 1024px) { /* Small desktop */ }
+@media (min-width: 1200px) { /* Desktop */ }
+@media (min-width: 1400px) { /* Large desktop */ }
+```
+
+**Max container width:** 1200px, margin: 0 auto, padding: 0 16px
+
+---
+
+## ⚡ PERFORMANCE & POLISH
+
+1. ทุกภาพ: `loading="lazy"`, `decoding="async"`, `alt` text ภาษาไทย
+2. Smooth scroll: `html { scroll-behavior: smooth; }`
+3. Selection color: `::selection { background: rgba(13,110,110,0.2); }`
+4. Scroll reveal: ใช้ Intersection Observer ให้ sections fade-in เมื่อเข้า viewport (opacity 0 → 1, translateY 20px → 0, transition 0.6s) — **ใช้ hook ที่แก้แล้ว**
+5. ภาพ hover zoom: `img { transition: transform 0.4s ease; } .card:hover img { transform: scale(1.05); }`
+6. Skeleton loading: แสดง shimmer placeholder ขณะโหลดภาพ
+
+---
+
+## 📋 SECTION SPACING
+
+ทุก section ใช้ padding สม่ำเสมอ:
+- padding-top: 40px, padding-bottom: 40px (desktop)
+- padding-top: 24px, padding-bottom: 24px (mobile)
+- Section สลับ background: ขาว → เทาอ่อน `#f8f9fa` → ขาว → เทาอ่อน (สร้าง visual rhythm)
+
+---
+
+## 🏗️ สรุปลำดับ Components ทั้งหมด (บนลงล่าง)
+
+```
+<TopBar />
+<HeaderLogo />
+<Navbar />                    ← sticky
+<BreakingNewsTicker />
+<HeroGrid />                  ← bg: white
+<NewsGrid />                  ← bg: #f8f9fa
+<FeaturedPosts />             ← bg: white
+<PostsList />                 ← bg: #f8f9fa
+<Posts3ColSlider />           ← bg: white
+<LatestNews />                ← bg: #f8f9fa
+<ProfessorSpotlight />        ← bg: white
+<PostsCarousel />             ← bg: #f8f9fa
+<TabbedPosts />               ← bg: white
+<YouMissed />                 ← bg: #f8f9fa
+<Footer />                    ← bg: #1a1a2e
+<BackToTopButton />           ← fixed
+```
+
+---
+
+## ✅ คำสั่ง
+
+ดำเนินการแก้ไขโปรเจกต์ทันที:
+1. แก้ bug useScrollReveal.ts ตาม Rules of Hooks
+2. ปรับ/สร้าง components ทั้ง 16 ตัวตามรายละเอียดข้างต้น
+3. คง Logo เดิมที่มีอยู่ ข้อมูลหลักสูตรเดิม
+4. ใช้ placeholder images จาก picsum.photos สำหรับข่าว/กิจกรรม
+5. ตรวจสอบ responsive ทั้ง desktop/tablet/mobile
+6. Publish เวอร์ชันใหม่หลังเสร็จ
+7. แจ้งสรุปรายการไฟล์ที่แก้ไข/สร้างใหม่ทั้งหมด

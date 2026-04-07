@@ -23,14 +23,14 @@ pnpm workspace monorepo using TypeScript. Contains the Medical Science program w
 - **Purpose**: Replacement for medsci.dusit.ac.th WordPress site
 - **Language**: Thai primary, English secondary
 - **Pages**: Home, About, Curriculum, Admissions, News, Faculty, Research, Gallery, Student Services, Documents, Contact, Quality Assurance (AUN-QA)
-- **Font**: Sarabun (Google Fonts – Thai + Latin support)
-- **Theme**: News Portal / Magazine style (Rising News Pro inspired)
-- **Colors**: Navy (#1a2332), Gold (#c9a84c), Red accent (#d63031), Background (#f8f9fa)
-- **Dark mode**: Supported via `.dark` class toggle, persisted in localStorage
-- **Layout**: Top bar (Thai date + quick links + social icons), sticky glass navbar with search + dark mode toggle + CTA, 4-column footer
-- **Home page**: Hero carousel (4 slides), popular tags, main content (2 cols) + sidebar widgets, news grid with category badges
-- **CSS utilities**: `.glass`, `.news-card`, `.category-badge`, `.badge-*`, `.sidebar-widget`, `.section-header`, `.section-title`, `.tag-pill`, `.btn-gold`, `.card-hover`
-- **Breadcrumbs**: All subpages use PageHeader with breadcrumb navigation
+- **Font**: IBM Plex Sans Thai (Google Fonts)
+- **Theme**: NewsXO Magazine style
+- **Colors**: Dark navy (#1a1a2e), Teal primary (#0d6e6e), Red accent (#e74c3c), Gold (#c9a84c)
+- **Layout layers**: TopBar (date + social icons) → HeaderLogo (centered) → Navbar (sticky teal) → BreakingNewsTicker → Content → Footer
+- **Home page sections**: BreakingNewsTicker, HeroGrid (2:1), NewsGrid (4-col), FeaturedPosts (60/40), PostsList, Posts3ColSlider, LatestNews, ProfessorSpotlight, PostsCarousel, TabbedPosts, YouMissed
+- **CSS utilities**: `.news-card`, `.category-badge`, `.badge-*` (news/activity/research/announce/article/student/education), `.section-header-bar`, `.hero-overlay`, `.btn-red`, `.btn-gold`
+- **Breadcrumbs**: All subpages use PageHeader with teal background
+- **Placeholder images**: picsum.photos with seed-based URLs
 
 ### api-server (/api)
 - **Type**: Express 5 API server
