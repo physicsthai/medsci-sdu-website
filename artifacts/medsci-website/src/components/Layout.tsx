@@ -325,7 +325,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   { title: "ผลงานวิจัยได้รับรางวัลระดับชาติ", date: "15 ก.พ. 2569" },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-3">
-                    <img src={`https://picsum.photos/seed/footer${i}/70/50`} alt={item.title} className="w-[70px] h-[50px] object-cover rounded flex-shrink-0" loading="lazy" />
+                    <img src={[
+                      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=70&h=50&fit=crop",
+                      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=70&h=50&fit=crop",
+                      "https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=70&h=50&fit=crop",
+                    ][i]} alt={item.title} className="w-[70px] h-[50px] object-cover rounded flex-shrink-0" loading="lazy" />
                     <div>
                       <p className="text-[13px] text-white line-clamp-2 leading-tight">{item.title}</p>
                       <p className="text-[11px] text-[#888] mt-1">{item.date}</p>
