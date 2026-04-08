@@ -23,15 +23,8 @@ pnpm workspace monorepo using TypeScript. Contains the Medical Science program w
 - **Purpose**: Replacement for medsci.dusit.ac.th WordPress site
 - **Language**: Thai primary, English secondary
 - **Pages**: Home, About, Curriculum, Admissions, News, Faculty, Research, Gallery, Student Services, Documents, Contact, Quality Assurance (AUN-QA)
-- **Font**: IBM Plex Sans Thai (Google Fonts)
-- **Theme**: NewsXO Magazine style
-- **Colors**: Dark navy (#1a1a2e), Teal primary (#0d6e6e), Red accent (#e74c3c), Gold (#c9a84c)
-- **Layout layers**: TopBar (date + social icons) → HeaderLogo (centered) → Navbar (sticky teal) → BreakingNewsTicker → Content → Footer
-- **Home page sections**: BreakingNewsTicker, HeroGrid (2:1), NewsGrid (4-col), FeaturedPosts (60/40), PostsList, Posts3ColSlider, LatestNews, ProfessorSpotlight, PostsCarousel, TabbedPosts, YouMissed
-- **CSS utilities**: `.news-card`, `.category-badge`, `.badge-*` (news/activity/research/announce/article/student/education), `.section-header-bar`, `.hero-overlay`, `.btn-red`, `.btn-gold`
-- **Breadcrumbs**: All subpages use PageHeader with teal background
-- **Images**: Real photos from medsci.dusit.ac.th and tcas.dusit.ac.th (imported as local assets via `@assets/` alias). No stock photos used.
-- **Chairman**: ผศ.ดร.ยุทธนา พิมพ์ทองงาม (Asst. Prof. Dr. Yutthana Phimthong-Ngam)
+- **Font**: Sarabun (Google Fonts – Thai + Latin support)
+- **Colors**: Navy primary (#19376D), Gold accent (#D4A017)
 
 ### api-server (/api)
 - **Type**: Express 5 API server

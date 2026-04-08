@@ -1,6 +1,3 @@
-import { Link } from "wouter";
-import { ChevronRight } from "lucide-react";
-
 interface PageHeaderProps {
   title: string;
   titleEn?: string;
@@ -10,36 +7,33 @@ interface PageHeaderProps {
 
 export default function PageHeader({ title, titleEn, subtitle, breadcrumbs }: PageHeaderProps) {
   return (
-    <div style={{ background: "#0d6e6e" }} className="text-white">
-      <div className="max-w-[1200px] mx-auto px-4 py-8 md:py-12">
+    <div className="bg-primary text-white py-12 md:py-16">
+      <div className="container mx-auto px-4">
         {breadcrumbs && (
           <nav aria-label="Breadcrumb" className="mb-4">
-            <ol className="flex items-center gap-1 text-xs text-white/50 flex-wrap">
+            <ol className="flex items-center gap-2 text-xs text-white/60">
               {breadcrumbs.map((crumb, i) => (
-                <li key={i} className="flex items-center gap-1">
-                  {i > 0 && <ChevronRight className="w-3 h-3 text-white/30" />}
+                <li key={i} className="flex items-center gap-2">
+                  {i > 0 && <span>/</span>}
                   {crumb.href ? (
-                    <Link href={crumb.href} className="hover:text-white transition-colors">
+                    <a href={crumb.href} className="hover:text-white/90 transition-colors">
                       {crumb.label}
-                    </Link>
+                    </a>
                   ) : (
-                    <span className="text-white/70">{crumb.label}</span>
+                    <span className="text-white/80">{crumb.label}</span>
                   )}
                 </li>
               ))}
             </ol>
           </nav>
         )}
-        <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight">
-          {title}
-        </h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{title}</h1>
         {titleEn && (
-          <p className="text-white/70 text-sm mt-1.5 font-medium">{titleEn}</p>
+          <p className="text-white/60 text-sm mt-1">{titleEn}</p>
         )}
         {subtitle && (
-          <p className="text-white/60 mt-3 text-base max-w-2xl leading-relaxed">{subtitle}</p>
+          <p className="text-white/80 mt-3 text-lg max-w-2xl leading-relaxed">{subtitle}</p>
         )}
-        <div className="mt-4 w-12 h-0.5 bg-white/50" />
       </div>
     </div>
   );
