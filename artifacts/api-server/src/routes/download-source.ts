@@ -65,6 +65,11 @@ router.get("/download-source", (req, res) => {
 
   archive.finalize().catch((err) => {
     req.log.error({ err }, "archive finalize failed");
+    if (!res.headersSent) {
+      res.status(500).json({ error: "Failed to create archive" });
+    } else if (!res.writableEnded) {
+      res.end();
+    }
   });
 });
 
