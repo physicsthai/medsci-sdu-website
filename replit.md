@@ -34,6 +34,23 @@ pnpm workspace monorepo using TypeScript. Contains the Medical Science program w
 - **Type**: Design sandbox
 - **Purpose**: UI prototyping
 
+### video-studio (/studio)
+- **Type**: React + Vite single-page app ("Content Remix Studio")
+- **Purpose**: Ingest a shared TikTok / YouTube / Facebook link and repurpose it
+  into fresh, original short-form content (not a copy) ready to post to TikTok
+- **Flow**: paste link → analyse source (yt-dlp) → AI regenerates more engaging
+  concepts (Claude) → render a 9:16 MP4 with burned-in captions (ffmpeg) or a
+  downloadable content kit (script + SRT + hashtags)
+- **Backend**: routes live in `artifacts/api-server/src/routes/video.ts` with
+  the pipeline in `artifacts/api-server/src/lib/video/*`
+- **Runtime deps (deploy-time)**: `yt-dlp` and `ffmpeg` on PATH; the app
+  degrades gracefully (returns a content kit) when they are absent
+- **Env**: `ANTHROPIC_API_KEY` enables real AI generation (otherwise a template
+  fallback is returned); optional `VIDEO_AI_MODEL` (default `claude-sonnet-4-6`),
+  `YT_DLP_PATH`, `FFMPEG_PATH`
+- **Note**: intended for content you own or are licensed to use; respect each
+  platform's Terms of Service and copyright
+
 ## Migration Documents
 
 | File | Purpose |
